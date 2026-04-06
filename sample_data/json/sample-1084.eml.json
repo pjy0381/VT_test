@@ -1,0 +1,56 @@
+{
+  "file": "sample-1084.eml",
+  "email_id": "sample-1084.eml",
+  "sent_date": "2023-08-14 23:10:32",
+  "subject": "BLOQUEAMOS UM ACESSO SUSPEITO - PROTOCOLO: 774548185",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "https://n-a4qxna7jwq-rj.a.run.app/m/",
+      "normalized": "https://n-a4qxna7jwq-rj.a.run.app/m/",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "n-a4qxna7jwq-rj.a.run.app",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://http2.mlstatic.com/static/org-img/mkt/email-mkt-assets/davinci/2x/logo-meli-br@2x.png",
+      "normalized": "https://http2.mlstatic.com/static/org-img/mkt/email-mkt-assets/davinci/2x/logo-meli-br@2x.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "http2.mlstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "http2.mlstatic.com",
+    "n-a4qxna7jwq-rj.a.run.app"
+  ],
+  "domain_summary": [
+    {
+      "domain": "http2.mlstatic.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "n-a4qxna7jwq-rj.a.run.app",
+      "url_count": 1,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "https://n-a4qxna7jwq-rj.a.run.app/m/"
+  ],
+  "ip_links": []
+}

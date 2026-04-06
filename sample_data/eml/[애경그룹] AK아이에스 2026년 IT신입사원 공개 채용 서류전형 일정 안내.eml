@@ -1,0 +1,346 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1769647107;
+	cv=none; b=CpYUKAUWuss5EsON4ayGSDj+F4BfNH5lvwST5VsSd8520xhMkSq25ibjZida
+	 FK4rXDVfY4uPjMKX9/E0GYLzx1+1Yeno/98hclsOXoWEJY51h+b1LgF/k/J9qp0JZUMraz
+	 FuDt+iyZfGwBo+WlOk7CzzGBVwCSfFcYaDMvkHeXw8MM8PdWLUyA/yHvRzwjkVnALtVBnO
+	 gutTlDf8s9AhONCW4avIwa4klwfkEsGWbsHuY96fxSBKzK++xDPo8dTXZ+28Uclzl4WHVw
+	 f72b1WwbBMCwoxFBUmU/9UegjbnSA+DXGXICQB2oRqRxLwdOZ201F1gCDH30bt8ObgnQs1
+	 3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1769647107; c=relaxed/relaxed;
+	bh=7Ky1UlkIDM4GxvFBV7fQOClCpNEQCgFW3wqcq/xdmGo=;
+	h=dkim-signature:date:from:message-id:subject:to; b=RS6dvAgs1wZVH3cAkbu
+	 idcoEoh7ayzCj5Mk4QGAxjYYgJriFKQEfT6Z3Uc/zo9cUdL9A7wphvt23odAlNkNh2jpjk
+	 5uUBesAvGsg6taAd5lzQNE5ci9Nz7kNW16Jo4ljcO7ga2zxFT4S9txhu/b6ZPafBdOGiXY
+	 EU+ZBgwGv1MY+R8aCme53YETfNt7uUbHuvrH/VtM76wPmrPnv4TYqtVUSLs0xfYZ+r/Thx
+	 qTjtfKjEReXKhhxVo2irlIbTk3UVUz9bPmVZnRQN54a7oA29a26SzsJpHEMRNTASHZBPwY
+	 K+QCjksP84XtKXxWjVL2nOUwOmq5Xgp3wPkw9z9Dh9Q==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of bounces+13691277-6434-jo101044=naver.com@sendgrid.net designates 159.183.100.82 as permitted sender) smtp.mailfrom=bounces+13691277-6434-jo101044=naver.com@sendgrid.net;
+  dkim=pass header.i=@sendgrid.net
+Return-Path: <bounces+13691277-6434-jo101044=naver.com@sendgrid.net>
+Received-SPF: pass (mx.naver.com: domain of bounces+13691277-6434-jo101044=naver.com@sendgrid.net designates 159.183.100.82 as permitted sender)
+  client-ip=159.183.100.82; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of bounces+13691277-6434-jo101044=naver.com@sendgrid.net designates 159.183.100.82 as permitted sender) smtp.mailfrom=bounces+13691277-6434-jo101044=naver.com@sendgrid.net;
+  dkim=pass header.i=@sendgrid.net
+X-Naver-ESV: wmFn+6J4p63qMBIYKNwdbXmmKAK/Ko+YkXmmjg==
+X-Session-IP: 159.183.100.82
+Received: from wfbtsqrn.outbound-mail.sendgrid.net (wfbtsqrn.outbound-mail.sendgrid.net [159.183.100.82])
+  by crcvmail302.nm.naver.com with ESMTP id hpo2+dCVSVGoAIMiU6oGWg
+  for <jo101044@naver.com>
+  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256);
+  Thu, 29 Jan 2026 00:38:27 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.net;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:from:subject:to;
+	s=smtpapi; bh=7Ky1UlkIDM4GxvFBV7fQOClCpNEQCgFW3wqcq/xdmGo=;
+	b=GzE5oMCQqJmpxVTkUXPuKUt0K6f+zCcM5+0VUAq7IdzY+4YmCi2dvzgcYpk/r4NVEZRb
+	ceWwzOgquYJnnJeD52ui7Qx5Vve7CkGTzgIuByWj7R5WAA2aYXX3fFC2LfBI5qHB2P+/QX
+	okiFV/FKcMAKBzjvPr8HrILdlgFEiIs/0=
+Received: by recvd-679745df5f-b6rcf with SMTP id recvd-679745df5f-b6rcf-1-697AABF6-10
+	2026-01-29 00:38:14.146794238 +0000 UTC m=+3637777.759707961
+Received: from MTM2OTEyNzc (unknown)
+	by geopod-ismtpd-15 (SG) with HTTP
+	id SAq4zWBzS4K7NxxxijXvMg
+	Thu, 29 Jan 2026 00:38:14.037 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=fae020c331a4aede985ed77e385248c571da2d8ff6a25e14bbe4ec75b228
+Date: Thu, 29 Jan 2026 00:38:14 +0000 (UTC)
+From: =?UTF-8?b?QUvslYTsnbTsl5DsiqQ=?= <recruit_akis@aekyung.kr>
+Mime-Version: 1.0
+Message-ID: <SAq4zWBzS4K7NxxxijXvMg@geopod-ismtpd-15>
+Subject: =?UTF-8?B?W+yVoOqyveq3uOujuV0gQUvslYTsnbTsl5DsiqQgMjAyNuuFhA==?=
+ =?UTF-8?B?IElU7Iug7J6F7IKs7JuQIOqzteqwnCDssYTsmqk=?=
+ =?UTF-8?B?IOyEnOulmOyghO2YlSDsnbzsoJUg7JWI64K0?=
+Reply-To: =?UTF-8?b?QUvslYTsnbTsl5DsiqQ=?=
+	<c7455ef1-fbb5-11f0-8b4e-01ac558afebb@prd-candidate.ninehire.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EeCR7UJQrJB3pmQe80QHLqWvk9kMN7XQiqLIW3zo9xP1qa6I++STRFwG31?=
+ =?us-ascii?Q?xHdYPmg9TlR1FXZVJ583Jgy5B1OX9CPrpznBmXr?=
+ =?us-ascii?Q?Z42oIIzWYJYZb0rmFUIBl1VHfb3NBTB7dB4VQVr?=
+ =?us-ascii?Q?8vWgB8n7q6DIVYmmAz0M1EMpr=2F0LhE6RCVw2xMl?=
+ =?us-ascii?Q?FPQIN6v6IpaiUeslIhCSFbXdhhRdYAcfv5JHGrH?=
+ =?us-ascii?Q?S4GimvlVL6gnqy+5kLak3axWiQPok8ebWQMMzV3?= =?us-ascii?Q?8afj?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprA5Zf=2FopMLFaHYeq?=
+ =?us-ascii?Q?9RzMTjGQKsa24Fky8PoaUxxc2GSqojOIDqgmAHG?=
+ =?us-ascii?Q?ekPdAI67xJl6tfKWtmDOHmVCkfPKr5fc42ydjkK?=
+ =?us-ascii?Q?3tzX6FbabwZSmEkzxjG=2F15+Txjh0WS4u4mErM=2F3?=
+ =?us-ascii?Q?Bn4E4OpQWwbqoAqWmUKzzzTSLrGa2XlLtJn3jD+?=
+ =?us-ascii?Q?SJ3RcEDr7Z0j0IThny3fUZnTunBJTaoZ7InSqwg?=
+ =?us-ascii?Q?9uwz6Rej7MIryFGL22hlc57tyTghlQ4mUuCic67?=
+ =?us-ascii?Q?l8UYo0hVmWttVsh+6Hqk8RtnnorEQBaFMWteW3Q?=
+ =?us-ascii?Q?F1cUctLrW1KLHhGn0AFMqo7ob6H0oRargbeQjTv?=
+ =?us-ascii?Q?6YvFs2ohovzT2H1?=
+To: jo101044@naver.com
+X-Entity-ID: u001.qKgYMjZzse0HSGHGc9fUlg==
+
+--fae020c331a4aede985ed77e385248c571da2d8ff6a25e14bbe4ec75b228
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+<p>=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94. <span contenteditable=3D"=
+false" data-id=3D"applicant-name" data-value=3D"{=EC=A7=80=EC=9B=90=EC=9E=
+=90}" data-denotation-char=3D""><span contenteditable=3D"false">=EB=B0=95=
+=EC=A4=80=EC=9A=A9</span></span>=EB=8B=98</p>
+<p><span contenteditable=3D"false" data-id=3D"company-name" data-value=3D"{=
+=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D""><span contenteditab=
+le=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</span></span> =EC=B1=84=
+=EC=9A=A9 =EB=8B=B4=EB=8B=B9=EC=9E=90=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<p>=EC=9D=B4=EB=B2=88 <span contenteditable=3D"false" data-id=3D"company-na=
+me" data-value=3D"{=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D"">=
+<span contenteditable=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</spa=
+n></span>=EC=9D=98 <span contenteditable=3D"false" data-id=3D"recruitment-t=
+itle" data-value=3D"{=EC=B1=84=EC=9A=A9 =EC=A0=9C=EB=AA=A9}" data-denotatio=
+n-char=3D""><span contenteditable=3D"false">[=EC=95=A0=EA=B2=BD=EA=B7=B8=EB=
+=A3=B9] AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4 2026=EB=85=84 IT=EC=8B=A0=EC=
+=9E=85=EC=82=AC=EC=9B=90 =EA=B3=B5=EA=B0=9C =EC=B1=84=EC=9A=A9</span></span=
+>=EC=97=90 =EA=B4=80=EC=8B=AC=EC=9D=84 =EA=B0=96=EA=B3=A0 =EC=A7=80=EC=9B=
+=90=ED=95=B4=EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=
+=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=91=EC=88=98=EA=B0=80 =EC=
+=A0=95=EC=83=81=EC=A0=81=EC=9C=BC=EB=A1=9C =EC=99=84=EB=A3=8C=EB=90=98=EC=
+=97=88=EC=9D=8C=EC=9D=84 =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=BD=EB=8B=88=EB=
+=8B=A4.</p>
+<p>&nbsp;</p>
+<p style=3D"margin: 0;">=ED=96=A5=ED=9B=84 =EC=A0=84=ED=98=95 =EC=9D=BC=EC=
+=A0=95=EC=97=90 =EB=8C=80=ED=95=98=EC=97=AC =EC=95=84=EB=9E=98=EC=99=80 =EA=
+=B0=99=EC=9D=B4 =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.</p>
+<hr>
+<p style=3D"margin: 0;">=F0=9F=93=8C&nbsp;<strong data-start=3D"195" data-e=
+nd=3D"207">=EC=A0=84=ED=98=95 =EC=9D=BC=EC=A0=95 =EC=95=88=EB=82=B4</strong=
+></p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =EA=B2=B0=EA=
+=B3=BC=EB=8A=94 2=EC=9B=94 10=EC=9D=BC(=ED=99=94) =EB=B0=9C=ED=91=9C =EC=98=
+=88=EC=A0=95=EC=9D=B4=EB=A9=B0,</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =ED=95=A9=EA=
+=B2=A9=EC=9E=90=EC=97=90 =ED=95=9C=ED=95=B4 2=EC=9B=94 12=EC=9D=BC(=EB=AA=
+=A9) =EC=98=A4=EC=A0=84 10=EC=8B=9C ~ 12=EC=8B=9C =EB=8F=99=EC=95=88 =EC=BD=
+=94=EB=94=A9=ED=85=8C=EC=8A=A4=ED=8A=B8=EA=B0=80 =EC=A7=84=ED=96=89=EB=90=
+=A0 =EC=98=88=EC=A0=95=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<ul>
+<li>=EB=AC=B8=EC=A0=9C=EB=8A=94 =ED=94=84=EB=A1=9C=EA=B7=B8=EB=9E=98=EB=B0=
+=8D =EB=AC=B8=EC=A0=9C 3=EB=AC=B8=ED=95=AD=EC=9C=BC=EB=A1=9C =EA=B5=AC=EC=
+=84=B1=EB=90=A9=EB=8B=88=EB=8B=A4.</li>
+<li>=ED=94=84=EB=A1=9C=EA=B7=B8=EB=9E=98=EB=B0=8D =EB=AC=B8=EC=A0=9C =ED=92=
+=80=EC=9D=B4=EC=97=90 =EC=82=AC=EC=9A=A9 =EA=B0=80=EB=8A=A5=ED=95=9C =EC=96=
+=B8=EC=96=B4=EB=8A=94 Java=EC=9E=85=EB=8B=88=EB=8B=A4.</li>
+</ul>
+<p style=3D"margin: 0;">&nbsp;</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =EA=B2=B0=EA=
+=B3=BC=EB=8A=94 =ED=95=A9=EA=B2=A9 =EC=97=AC=EB=B6=80=EC=99=80 =EA=B4=80=EA=
+=B3=84=EC=97=86=EC=9D=B4 =EA=B0=9C=EB=B3=84 =EC=95=88=EB=82=B4=EB=93=9C=EB=
+=A6=B4 =EC=98=88=EC=A0=95=EC=9D=B4=EB=A9=B0,</p>
+<p style=3D"margin: 0;"><span style=3D"text-decoration: underline;">=EC=84=
+=9C=EB=A5=98 =EC=A0=84=ED=98=95 =ED=95=A9=EA=B2=A9=EC=9E=90=EC=97=90 =ED=95=
+=9C=ED=95=98=EC=97=AC =EC=BD=94=EB=94=A9=ED=85=8C=EC=8A=A4=ED=8A=B8 =EA=B4=
+=80=EB=A0=A8 =EC=83=81=EC=84=B8 =EC=95=88=EB=82=B4=EB=A5=BC =EB=B3=84=EB=8F=
+=84=EB=A1=9C =EB=93=9C=EB=A6=B4 =EC=98=88=EC=A0=95=EC=9D=B4=EC=98=A4=EB=8B=
+=88 =EC=B0=B8=EA=B3=A0 =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=
+=A4.</span></p>
+<p style=3D"margin: 0;">* =EC=83=81=EA=B8=B0=EC=9D=BC=EC=A0=95=EC=9D=80 =EB=
+=82=B4=EB=B6=80 =EC=82=AC=EC=A0=95=EC=97=90 =EB=94=B0=EB=9D=BC =EB=B3=80=EA=
+=B2=BD=EB=90=A0 =EC=88=98 =EC=9E=88=EC=9C=BC=EB=A9=B0, =EB=B3=80=EA=B2=BD =
+=EC=8B=9C =EB=B3=84=EB=8F=84=EB=A1=9C =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=B4 =
+=EC=98=88=EC=A0=95=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<hr>
+<p style=3D"margin: 0;">=EB=8B=A4=EC=8B=9C =ED=95=9C =EB=B2=88 =EC=A0=80=ED=
+=9D=AC AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4=EC=97=90 =EC=A7=80=EC=9B=90=
+=ED=95=B4 =EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=EB=93=9C=EB=A6=AC=
+=EB=A9=B0, =EC=A2=8B=EC=9D=80 =EA=B2=B0=EA=B3=BC =EC=9E=88=EC=9C=BC=EC=8B=
+=9C=EA=B8=B8 =EB=B0=94=EB=9E=8D=EB=8B=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">&nbsp;</p>
+<p><span contenteditable=3D"false" data-id=3D"company-name" data-value=3D"{=
+=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D""><span contenteditab=
+le=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</span></span> =EC=B1=84=
+=EC=9A=A9 =EB=8B=B4=EB=8B=B9=EC=9E=90 =EB=93=9C=EB=A6=BC</p>
+
+ =C2=B7 =EC=9D=B4=EC=A0=84=EC=97=90 =EC=A3=BC=EA=B3=A0=EB=B0=9B=EC=9D=80 =
+=EB=A9=94=EC=8B=9C=EC=A7=80 =EB=82=B4=EC=97=AD=EC=9D=80 =EB=A9=94=EC=8B=9C=
+=EC=A7=80 =EB=B3=B4=EA=B8=B0 ( https://message.ninehire.com/message/c7455ef=
+1-fbb5-11f0-8b4e-01ac558afebb?authenticationKey=3Dc74a40f0-fbb5-11f0-8b4e-0=
+1ac558afebb&viewPath=3Demail ) =EB=A7=81=ED=81=AC=EB=A5=BC =ED=86=B5=ED=95=
+=B4 =ED=99=95=EC=9D=B8=EC=9D=B4 =EA=B0=80=EB=8A=A5=ED=95=A9=EB=8B=88=EB=8B=
+=A4.
+ =C2=B7 =ED=9A=8C=EC=8B=A0=EC=9D=84 =EC=9B=90=ED=95=98=EC=8B=9C=EB=A9=B4 =
+=EB=B0=95=EC=A4=80=EC=9A=A9 =EB=8B=98=EC=9D=98 =ED=9A=8C=EC=8B=A0=EC=9A=A9 =
+=EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=EC=86=8C ( c7455ef1-fbb5-11f0-8b4e-01=
+ac558afebb@prd-candidate.ninehire.com )
+=EB=A1=9C =EB=A9=94=EC=9D=BC=EC=9D=84 =EC=A0=84=EC=86=A1=ED=95=B4 =EC=A3=BC=
+=EC=8B=9C=EA=B1=B0=EB=82=98, =EB=A9=94=EC=9D=BC=EC=9D=98 *=EB=8B=B5=EC=9E=
+=A5* =EA=B8=B0=EB=8A=A5=EC=9D=84 =EC=9D=B4=EC=9A=A9=ED=95=B4 =EC=A3=BC=EC=
+=84=B8=EC=9A=94.
+=C2=B7 =EB=A9=94=EC=9D=BC =EC=A0=9C=EB=AA=A9 =EC=95=9E =EC=A4=91=EC=9A=94 =
+=EB=A9=94=EC=9D=BC =ED=91=9C=EC=8B=9C=EB=A5=BC =ED=81=B4=EB=A6=AD=ED=95=98=
+=EC=8B=9C=EB=A9=B4 =EC=A4=91=EC=9A=94=ED=95=9C =EB=A9=94=EC=8B=9C=EC=A7=80=
+=EB=A5=BC =EB=86=93=EC=B9=98=EC=A7=80 =EC=95=8A=EA=B3=A0 =EB=B0=9B=EC=95=84=
+=EB=B3=B4=EC=8B=A4 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.=20=
+
+--fae020c331a4aede985ed77e385248c571da2d8ff6a25e14bbe4ec75b228
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"ko">
+<head>
+  <meta charset=3D"UTF-8" />
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0" />
+  <title>Email Template</title>
+</head>
+<body style=3D"margin:0;padding:0;font-family: Pretendard, sans-serif;backg=
+round:#fff;color:#393838;font-size:14px;line-height:1.7;-webkit-text-size-a=
+djust:100%;-ms-text-size-adjust:100%;word-break:break-word;">
+
+  <!-- Pretendard Font -->
+  <link href=3D"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.5/d=
+ist/web/static/pretendard.css" rel=3D"stylesheet" type=3D"text/css" />
+
+  <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:100%;max-width:830px;margin:20px auto;">
+    <tr>
+      <td style=3D"padding:0 16px;">
+
+        <!-- Main Content -->
+        <div style=3D"font-size:14px;line-height:1.7;"><p>=EC=95=88=EB=85=
+=95=ED=95=98=EC=84=B8=EC=9A=94. <span contenteditable=3D"false" data-id=3D"=
+applicant-name" data-value=3D"{=EC=A7=80=EC=9B=90=EC=9E=90}" data-denotatio=
+n-char=3D""><span contenteditable=3D"false">=EB=B0=95=EC=A4=80=EC=9A=A9</sp=
+an></span>=EB=8B=98</p>
+<p><span contenteditable=3D"false" data-id=3D"company-name" data-value=3D"{=
+=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D""><span contenteditab=
+le=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</span></span> =EC=B1=84=
+=EC=9A=A9 =EB=8B=B4=EB=8B=B9=EC=9E=90=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<p>=EC=9D=B4=EB=B2=88 <span contenteditable=3D"false" data-id=3D"company-na=
+me" data-value=3D"{=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D"">=
+<span contenteditable=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</spa=
+n></span>=EC=9D=98 <span contenteditable=3D"false" data-id=3D"recruitment-t=
+itle" data-value=3D"{=EC=B1=84=EC=9A=A9 =EC=A0=9C=EB=AA=A9}" data-denotatio=
+n-char=3D""><span contenteditable=3D"false">[=EC=95=A0=EA=B2=BD=EA=B7=B8=EB=
+=A3=B9] AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4 2026=EB=85=84 IT=EC=8B=A0=EC=
+=9E=85=EC=82=AC=EC=9B=90 =EA=B3=B5=EA=B0=9C =EC=B1=84=EC=9A=A9</span></span=
+>=EC=97=90 =EA=B4=80=EC=8B=AC=EC=9D=84 =EA=B0=96=EA=B3=A0 =EC=A7=80=EC=9B=
+=90=ED=95=B4=EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=
+=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=91=EC=88=98=EA=B0=80 =EC=
+=A0=95=EC=83=81=EC=A0=81=EC=9C=BC=EB=A1=9C =EC=99=84=EB=A3=8C=EB=90=98=EC=
+=97=88=EC=9D=8C=EC=9D=84 =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=BD=EB=8B=88=EB=
+=8B=A4.</p>
+<p>&nbsp;</p>
+<p style=3D"margin: 0;">=ED=96=A5=ED=9B=84 =EC=A0=84=ED=98=95 =EC=9D=BC=EC=
+=A0=95=EC=97=90 =EB=8C=80=ED=95=98=EC=97=AC =EC=95=84=EB=9E=98=EC=99=80 =EA=
+=B0=99=EC=9D=B4 =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.</p>
+<hr>
+<p style=3D"margin: 0;">=F0=9F=93=8C&nbsp;<strong data-start=3D"195" data-e=
+nd=3D"207">=EC=A0=84=ED=98=95 =EC=9D=BC=EC=A0=95 =EC=95=88=EB=82=B4</strong=
+></p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =EA=B2=B0=EA=
+=B3=BC=EB=8A=94 2=EC=9B=94 10=EC=9D=BC(=ED=99=94) =EB=B0=9C=ED=91=9C =EC=98=
+=88=EC=A0=95=EC=9D=B4=EB=A9=B0,</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =ED=95=A9=EA=
+=B2=A9=EC=9E=90=EC=97=90 =ED=95=9C=ED=95=B4 2=EC=9B=94 12=EC=9D=BC(=EB=AA=
+=A9) =EC=98=A4=EC=A0=84 10=EC=8B=9C ~ 12=EC=8B=9C =EB=8F=99=EC=95=88 =EC=BD=
+=94=EB=94=A9=ED=85=8C=EC=8A=A4=ED=8A=B8=EA=B0=80 =EC=A7=84=ED=96=89=EB=90=
+=A0 =EC=98=88=EC=A0=95=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<ul>
+<li>=EB=AC=B8=EC=A0=9C=EB=8A=94 =ED=94=84=EB=A1=9C=EA=B7=B8=EB=9E=98=EB=B0=
+=8D =EB=AC=B8=EC=A0=9C 3=EB=AC=B8=ED=95=AD=EC=9C=BC=EB=A1=9C =EA=B5=AC=EC=
+=84=B1=EB=90=A9=EB=8B=88=EB=8B=A4.</li>
+<li>=ED=94=84=EB=A1=9C=EA=B7=B8=EB=9E=98=EB=B0=8D =EB=AC=B8=EC=A0=9C =ED=92=
+=80=EC=9D=B4=EC=97=90 =EC=82=AC=EC=9A=A9 =EA=B0=80=EB=8A=A5=ED=95=9C =EC=96=
+=B8=EC=96=B4=EB=8A=94 Java=EC=9E=85=EB=8B=88=EB=8B=A4.</li>
+</ul>
+<p style=3D"margin: 0;">&nbsp;</p>
+<p style=3D"margin: 0;">=EC=84=9C=EB=A5=98 =EC=A0=84=ED=98=95 =EA=B2=B0=EA=
+=B3=BC=EB=8A=94 =ED=95=A9=EA=B2=A9 =EC=97=AC=EB=B6=80=EC=99=80 =EA=B4=80=EA=
+=B3=84=EC=97=86=EC=9D=B4 =EA=B0=9C=EB=B3=84 =EC=95=88=EB=82=B4=EB=93=9C=EB=
+=A6=B4 =EC=98=88=EC=A0=95=EC=9D=B4=EB=A9=B0,</p>
+<p style=3D"margin: 0;"><span style=3D"text-decoration: underline;">=EC=84=
+=9C=EB=A5=98 =EC=A0=84=ED=98=95 =ED=95=A9=EA=B2=A9=EC=9E=90=EC=97=90 =ED=95=
+=9C=ED=95=98=EC=97=AC =EC=BD=94=EB=94=A9=ED=85=8C=EC=8A=A4=ED=8A=B8 =EA=B4=
+=80=EB=A0=A8 =EC=83=81=EC=84=B8 =EC=95=88=EB=82=B4=EB=A5=BC =EB=B3=84=EB=8F=
+=84=EB=A1=9C =EB=93=9C=EB=A6=B4 =EC=98=88=EC=A0=95=EC=9D=B4=EC=98=A4=EB=8B=
+=88 =EC=B0=B8=EA=B3=A0 =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=
+=A4.</span></p>
+<p style=3D"margin: 0;">* =EC=83=81=EA=B8=B0=EC=9D=BC=EC=A0=95=EC=9D=80 =EB=
+=82=B4=EB=B6=80 =EC=82=AC=EC=A0=95=EC=97=90 =EB=94=B0=EB=9D=BC =EB=B3=80=EA=
+=B2=BD=EB=90=A0 =EC=88=98 =EC=9E=88=EC=9C=BC=EB=A9=B0, =EB=B3=80=EA=B2=BD =
+=EC=8B=9C =EB=B3=84=EB=8F=84=EB=A1=9C =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=B4 =
+=EC=98=88=EC=A0=95=EC=9E=85=EB=8B=88=EB=8B=A4.</p>
+<hr>
+<p style=3D"margin: 0;">=EB=8B=A4=EC=8B=9C =ED=95=9C =EB=B2=88 =EC=A0=80=ED=
+=9D=AC AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4=EC=97=90 =EC=A7=80=EC=9B=90=
+=ED=95=B4 =EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=EB=93=9C=EB=A6=AC=
+=EB=A9=B0, =EC=A2=8B=EC=9D=80 =EA=B2=B0=EA=B3=BC =EC=9E=88=EC=9C=BC=EC=8B=
+=9C=EA=B8=B8 =EB=B0=94=EB=9E=8D=EB=8B=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.</p>
+<p style=3D"margin: 0;">&nbsp;</p>
+<p><span contenteditable=3D"false" data-id=3D"company-name" data-value=3D"{=
+=ED=9A=8C=EC=82=AC=EB=AA=85}" data-denotation-char=3D""><span contenteditab=
+le=3D"false">AK=EC=95=84=EC=9D=B4=EC=97=90=EC=8A=A4</span></span> =EC=B1=84=
+=EC=9A=A9 =EB=8B=B4=EB=8B=B9=EC=9E=90 =EB=93=9C=EB=A6=BC</p></div>
+       =20
+        <!-- =EB=B2=84=ED=8A=BC =EC=98=81=EC=97=AD -->
+       =20
+        <!-- =EC=B2=A8=EB=B6=80=ED=8C=8C=EC=9D=BC =EC=98=81=EC=97=AD -->
+
+
+        <!-- Footer -->
+        <table role=3D"presentation" style=3D"width:100%;margin-top:24px;bo=
+rder-top:1px solid #DDDFE4;">
+          <tr>
+            <td style=3D"padding:20px 0;color:#A8AAB6;font-size:13px;line-h=
+eight:24px;">
+              =C2=B7 =EC=9D=B4=EC=A0=84=EC=97=90 =EC=A3=BC=EA=B3=A0=EB=B0=
+=9B=EC=9D=80 =EB=A9=94=EC=8B=9C=EC=A7=80 =EB=82=B4=EC=97=AD=EC=9D=80
+              <a href=3D"https://message.ninehire.com/message/c7455ef1-fbb5=
+-11f0-8b4e-01ac558afebb?authenticationKey=3Dc74a40f0-fbb5-11f0-8b4e-01ac558=
+afebb&viewPath=3Demail" target=3D"_blank" style=3D"text-decoration:underlin=
+e;font-weight:600;font-size:13px;color:#A8AAB6;">=EB=A9=94=EC=8B=9C=EC=A7=
+=80 =EB=B3=B4=EA=B8=B0</a>
+              =EB=A7=81=ED=81=AC=EB=A5=BC =ED=86=B5=ED=95=B4 =ED=99=95=EC=
+=9D=B8=EC=9D=B4 =EA=B0=80=EB=8A=A5=ED=95=A9=EB=8B=88=EB=8B=A4.<br />
+              =C2=B7 =ED=9A=8C=EC=8B=A0=EC=9D=84 =EC=9B=90=ED=95=98=EC=8B=
+=9C=EB=A9=B4 =EB=B0=95=EC=A4=80=EC=9A=A9 =EB=8B=98=EC=9D=98 =ED=9A=8C=EC=8B=
+=A0=EC=9A=A9 =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=EC=86=8C (<a href=3D"mai=
+lto:c7455ef1-fbb5-11f0-8b4e-01ac558afebb@prd-candidate.ninehire.com" style=
+=3D"color:#A8AAB6;text-decoration:none;font-weight:600;">c7455ef1-fbb5-11f0=
+-8b4e-01ac558afebb@prd-candidate.ninehire.com</a>)<br/>=EB=A1=9C =EB=A9=94=
+=EC=9D=BC=EC=9D=84 =EC=A0=84=EC=86=A1=ED=95=B4 =EC=A3=BC=EC=8B=9C=EA=B1=B0=
+=EB=82=98, =EB=A9=94=EC=9D=BC=EC=9D=98 <strong style=3D"font-weight:600;">=
+=EB=8B=B5=EC=9E=A5</strong> =EA=B8=B0=EB=8A=A5=EC=9D=84 =EC=9D=B4=EC=9A=A9=
+=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.<br />
+              =C2=B7 =EB=A9=94=EC=9D=BC =EC=A0=9C=EB=AA=A9 =EC=95=9E =EC=A4=
+=91=EC=9A=94 =EB=A9=94=EC=9D=BC =ED=91=9C=EC=8B=9C=EB=A5=BC =ED=81=B4=EB=A6=
+=AD=ED=95=98=EC=8B=9C=EB=A9=B4 =EC=A4=91=EC=9A=94=ED=95=9C =EB=A9=94=EC=8B=
+=9C=EC=A7=80=EB=A5=BC =EB=86=93=EC=B9=98=EC=A7=80 =EC=95=8A=EA=B3=A0 =EB=B0=
+=9B=EC=95=84=EB=B3=B4=EC=8B=A4 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=
+=A4.
+             =20
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+<img src=3D"https://u13691277.ct.sendgrid.net/wf/open?upn=3Du001.t6AZtlRj-2=
+BMwLyMaENT87-2FPC-2B6qYUap8PpNEPqtHX0MPVKWs86xwX5Qk-2FXmr1T-2FAavSeX1TG-2B5=
+5TFG6q-2FhCjNFCZZ-2BqA8SK0mt5lsXHPpA-2B8JQhz75lBaKeAM3Wzw26squ2GYGGBimWBpES=
+djArk8i-2BUhZRXHH6PiAFTKkgot9Plf3Q-2BFvbIHMRIfF0YzCdvRRkxGJTyEdGMgCkbi6sSpM=
+qGmqSjMSDxc6i1UK-2ByQ-2B5yJ5I8CDvRHIteozILzKFbpr-2B3dpTZ96l7WGR5ZlqY36XUoIr=
+ZZIVU4pAwqoh9d1qLVUYfInhEUZYcLBkwGy7odZTSULtYpBrZNQZTJu8TjL3duEx-2FTdlmiLxW=
+PWWeH4dLAenRf5RWMltmCMCReT99-2FQ0nk-2ByL56knate8o3CK12pL7ifVRIYkraEE-2FsMF9=
+Oif7UjeuoNlShgw-2FNvDW4OrQQkqlnUpHARv7g8bsqpV-2B3HEMpxVAkdCUmDu-2F7WH8PD1A0=
+67UKsW5T7STmfy1w7sv4FVPDvIPXblndnkJUnAA-2FDVnGSqFnEGJRfv1eP77OaE-3D" alt=3D=
+"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;wid=
+th:1px !important;border-width:0 !important;margin-top:0 !important;margin-=
+bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padd=
+ing-top:0 !important;padding-bottom:0 !important;padding-right:0 !important=
+;padding-left:0 !important;"/></body>
+</html>
+
+--fae020c331a4aede985ed77e385248c571da2d8ff6a25e14bbe4ec75b228--

@@ -1,0 +1,439 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1775185524;
+	cv=none; b=CoFQkwxukj7/hCxZ7D1E+1xBz2F9PhWmW4Ps1EJms7O24HiHGSFbncCTuQ8m
+	 h6AAhjzWCptbO58HPE2j9aQ4zoyQd5rtl6Y4otW5tzWr3mXjk975cBliaFZitz8altjqnh
+	 fDUJf1/lmT8ETBm3UB3tZV1L1k3lPEZq0FLjfmGd4B/fdXEcY7MST3xnIkelFhwWjW2zph
+	 q3VcRsZXBevcJ6ge8Fm317h6KYxm39x0uAPiqeWEFOQX2ufbTcmwjQxJ36s5Gjp6+cilFC
+	 r6m3kTgoBMx/NhF+8nm0darppxlekWwim4vEMUncPnPB5ybeq0p1BM8u1XHiExUM/940eG
+	 hQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1775185524; c=relaxed/relaxed;
+	bh=T1FJeOLNuu3LS8vt4+pzx4OwfVW85XuHbHp3cXeXUUg=;
+	h=dkim-signature:dkim-signature:from:to:subject:date:message-id; b=NYy9
+	 Ppt88qqQYFCPGs2n7dIs3oXn+SSURZ2ikXtoiS8LBWlhfQ6KaL32h7miHQi6cXJMQtEOlC
+	 7iFh5k4oLXz34DlaGegiIeooIQKNm7DVLqzookB8ckBBavz68WoVhKi7D/i13Ox13lXbb2
+	 6MsGigcaWmXvJXAPPl65nvdTUHHxNdzt6x9rytd4vdLKVFupD3DWdwuOUy8UxiDf9lseeE
+	 8u4XrfoU4ydJEYaxivkQwE8Sazzrj58rJu/HBvIzN4mciUEcdEsXodpdVY/QEOdnP3hjox
+	 r+YcWUg1oXO6y31si/i4SKn+zwzAWF5tz4Z3NuKSblu7v1S3x8lE95EVTQ==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com designates 13.111.51.93 as permitted sender) smtp.mailfrom=bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com;
+  dkim=pass header.i=@crocs-email.com;
+  dkim=pass header.i=@s1.y.mc.salesforce.com;
+  dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=crocs-email.com
+Return-Path: <bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com>
+Received-SPF: pass (mx.naver.com: domain of bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com designates 13.111.51.93 as permitted sender)
+  client-ip=13.111.51.93; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com designates 13.111.51.93 as permitted sender) smtp.mailfrom=bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com;
+  dkim=pass header.i=@crocs-email.com;
+  dkim=pass header.i=@s1.y.mc.salesforce.com;
+  dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=crocs-email.com
+X-Naver-ESV: wsen+6J4p63CbHmrKBwdbXFYKAKmFxUdjJ+YKHm=
+X-Session-IP: 13.111.51.93
+Received: from mta6.crocs-email.com (mta6.crocs-email.com [13.111.51.93])
+  by crcvmail102.nm.naver.com with ESMTP id jHKFZF9BTg63p7dr+yL1Pg
+  for <jo101044@naver.com>
+  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384);
+  Fri, 03 Apr 2026 03:05:24 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=crocs-email.com;
+ h=From:To:Subject:Date:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:
+ Reply-To:Message-ID:Content-Type; i=email@crocs-email.com;
+ bh=T1FJeOLNuu3LS8vt4+pzx4OwfVW85XuHbHp3cXeXUUg=;
+ b=Fo2uXaym4oooXU28iA66hUN6zScn316U3Uju+De1yV0axjkXwj3Td3TwGiCSDnIp5I3suYD2Mymy
+   oyWngzOhLl48MuN4e1AQmqWjB4ebcsxjemihhpNLDLt4fqvg6ktjgEmaUT6GKMCtA9WUbw/QR5wN
+   kkSYqY1ueZ2gcMqKToU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim1; d=s1.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Unsubscribe:MIME-Version:Reply-To:Message-ID:
+ Content-Type;
+ bh=T1FJeOLNuu3LS8vt4+pzx4OwfVW85XuHbHp3cXeXUUg=;
+ b=QQkTMeIn5cG1iWtg/i3U8uoGRss558Pq1NzybWWXT22ULmNcXocGdR6f87GbLXbM/e7D74akfFem
+   XZE4OnPkartr1dLnWOfaVzt5xviL+POJB7F9u0F/4Iyx/B94O8GorXMfixwXbOx7TjwUhRMH/pXK
+   HReCnncIjURfUV1TQwz/2evP0TG58jA6B5SPMziibx/M0t/oDBMAmGDzJnE6uWojIIFpFPgs04sH
+   mALcbuPXi9rFWEzgDkL/T2GnnB15mCRjSb41rkl0IGtfV6w0wRocQdY1mG7mSAjLGpckJVq/xCmn
+   1K+X9SS3uIYOyfkI0TWWcUVGupa9Q1Jiz00Aog==
+Received: by mta6.crocs-email.com id hpsn762fmd4g for <jo101044@naver.com>; Fri, 3 Apr 2026 02:15:38 +0000 (envelope-from <bounce-PGNLBF6Z7K3ERJESC5TXGSTHCY.10191@bounce.crocs-email.com>)
+From: =?UTF-8?B?7YGs66Gd7Iqk7L2U66as7JWE?=
+ <email@crocs-email.com>
+To: <jo101044@naver.com>
+Subject: =?UTF-8?B?KOq0keqzoCkgTkNUIFdJU0ggeCDtgazroZ3siqQsIGRvIHlvdXIg?=
+ =?UTF-8?B?dGhpbmch?=
+Date: Thu, 02 Apr 2026 20:15:37 -0600
+List-Unsubscribe: <https://click.crocs-email.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiIxMDc2NjI0NiIsInMiOiI4MjM2ODAyMzMiLCJsaWQiOiIxODExMjI5NyIsImoiOiI4NDc4ODg4MiIsImpiIjoiMTQxOTYiLCJkIjoiMTAxOTEifQ.f8mVr7RTxD4MkBYbRSkk2qVTh3EAjVaoV4rS97ljWX0>, <mailto:leave-OUVXORI4UVLUHKQJSO2VQPZOVA.10191@leave.crocs-email.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+Reply-To: "Crocs Korea" <reply-WEOTRCX4RIKULDAQZ62Q3AFIM4.10191@crocs-email.com>
+X-SFMC-Stack: 1
+x-job: 10766246_84788882
+Message-ID: <c9d5ff88-7f62-4004-b888-6dc237fb3d77@ind1s01mta940.xt.local>
+Content-Type: multipart/alternative;
+	boundary="iyBlaAPRsHY8=_?:"
+
+This is a multi-part message in MIME format.
+
+--iyBlaAPRsHY8=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+크록스코리아(주)
+
+
+
+
+
+
+ &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; 
+
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjM2MGFkOTEwLTlkNTYtNDM0Ny04NWQ5LTYzMTBlMDhkMGZkNSIsImRla1ZlcnNpb24iOjEsIml2IjoiMkFpR1B6d0sxRGY3TkIxaHMyQ3JOUT09IiwiY2lwaGVyVGV4dCI6ImNpdXVZU3lvN3NMN1ptd2d6K3JxVHk1SkVVZXAxSTZ0d2FnckZjMVpmTVJuL0w4b0hlcEJKNWFTVWo1SmtjdXF3dFBoZkVNUWtGeTNlbUFLWk0zU0ZjRy8rZE4yZkJQOXgzUlJCZGdJaGo4OEN0UTMrelFkWWJOZ3F6VT0iLCJhdXRoVGFnIjoiWk0zU0ZjRy8rZE4yZkJQOXgzUlJCUT09In0%3D 
+모든 신발 무료배송  | 무료반품 
+ 
+
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImQ0YmVjY2FkLWJiNGMtNDBjYS1hYWI0LWY2Yzg0OTYxNDRlMiIsImRla1ZlcnNpb24iOjEsIml2IjoiMHZnR2FqRlRvNm1pcEUwYkRjSVlQZz09IiwiY2lwaGVyVGV4dCI6IkZFWUtNb21WaGVTcHpJdVZ3d3dDVC9qTnZVTk9KcGZ4bWtKVWgyWFNxaHFBcCtzNFRqNnVpa3hMQmRyc2lJRW1pbDE3MDlvQ1VYeENheCs3ckorRlY0T2tWVElKUVliYmlCc2tFdEw0Qm1veFU2T3BvcVJOR3czQ0dEND0iLCJhdXRoVGFnIjoickorRlY0T2tWVElKUVliYmlCc2tFZz09In0%3D 
+
+
+ 
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImFlMDY4YzJmLTMxNzUtNDAyNi05Njg3LTUxZjJhMzI0YjAxYiIsImRla1ZlcnNpb24iOjEsIml2IjoiRHpVYU5zZ01OeGViT1c4aWtqRGlMZz09IiwiY2lwaGVyVGV4dCI6InhHcDZkQ3NhK1RPU09LTThaM3J1ZzZEaEtveElLVzU3Tnl5ODRKSkpYUWM0ZFB1Y0R5OEVNMmhYdEhQZUZEV2IrNWpxWG0raG4xUHNhbGFWdTd3Tk0wZzQ1SnR1aHJKaTlnaXdJQTgxR2piSUREY1htemx2SXBJdzRpND0iLCJhdXRoVGFnIjoidTd3Tk0wZzQ1SnR1aHJKaTlnaXdJQT09In0%3D 
+
+
+
+NCT WISH x 크록스
+
+
+무대 안에서도, 무대 밖에서도 엔시티 위시만의 방식으로.
+
+크록스의 새로운 앰배서더, NCT WISH를 만나보세요.
+
+ 
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjE0Y2MxOGQ4LTU2NzUtNDk4Mi1hNTA5LTQ0YjI4MjY2MTdkZSIsImRla1ZlcnNpb24iOjEsIml2IjoiR1RiUk1mSXdFMTBrdzVtVElJdHVsUT09IiwiY2lwaGVyVGV4dCI6Ik5lSVRNNFAyVzExZms3STNLeXVLZ0ZSVnBaZFkwZGFUamJYcGFTdDI3Q1BzcGZLUEVxMFpEaTlqWXpBaFVYVkdnNmRCbXRPbUNZbDQ1SDhqSlRHWTlEc2hUdm1nVlFaQVUyZTk1QmsyMFRIeU1CTmRKTU9aa3lDTGJwVT0iLCJhdXRoVGFnIjoiSlRHWTlEc2hUdm1nVlFaQVUyZTk1QT09In0%3D 
+컬렉션 보러가기 
+
+
+ 
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImZmYzFhOTcyLTUxOGYtNDMyOS05MDNkLWJkODIwNThiMDA5MCIsImRla1ZlcnNpb24iOjEsIml2IjoiQzVIM2RzWk5iTHIxNm1YdXZud21Qdz09IiwiY2lwaGVyVGV4dCI6ImprZWR1NzNtVzJkNlpyVE01WnFLMWNsanF0akZGazFQTG5ocVlzcEoybVFIYjlyajE2NEpkSFJCRThicnZSbkdjR0hhSjZVNkRYeUdvU1FhWDZsb0hINzZRVDMwK3k2ODBNMVpvUXVSOTNiR1RXeTY5ZXBsN3I1OEpqOD0iLCJhdXRoVGFnIjoiWDZsb0hINzZRVDMwK3k2ODBNMVpvUT09In0%3D 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjBhNDMxNjZhLTI1NWMtNGFhZS1hNWNlLTkxNjk0NDA5OTRjMSIsImRla1ZlcnNpb24iOjEsIml2IjoibU4zNVBpc095ZiswOGJpZzlpdkJ0QT09IiwiY2lwaGVyVGV4dCI6Ik9mZjFxdE05TStxYUlZZWNMNHVaR0poT2RGdi9xZXFwaDRWOGVmbVV1N0JCT3MvTXlGMW40V2s2ZFc2TTBRdXNtaStBVGxZa1VmSFQ1QmdrRE1FL0NOYm5FYk0ralNobWNGVHIwSmpkK1Q0ckRzbi90UEc0b1BZcndiUT0iLCJhdXRoVGFnIjoiRE1FL0NOYm5FYk0ralNobWNGVHIwQT09In0%3D 
+여성
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjBkODU0ZDcyLTE1Y2ItNGFhZi1iN2IwLTRjMTRkMjA3ODA0NiIsImRla1ZlcnNpb24iOjEsIml2IjoiN2JZQjNVVDYwNTVYck5RK0lyQndTZz09IiwiY2lwaGVyVGV4dCI6Ik9FSWNNWnlFOUxLQUZOcnMvQ1B3ZUZvRkU0RlRRWGFCMkJwVVdpWVI0bkdqalBFbitNamFBQVBDa3QxUnFhUlQrZld0Q3NyMUw0SisydjdMckQ5akZ1TVFTK0tNT3NjSGhpNkR3ZTIyQWQxRSt0T2VWNnpVUGlLd2NFbz0iLCJhdXRoVGFnIjoickQ5akZ1TVFTK0tNT3NjSGhpNkR3UT09In0%3D 
+남성
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImI4Y2VmYTNmLWUzMTQtNDRkNi04MzMyLWQ2MjMzZTJiMzJhMiIsImRla1ZlcnNpb24iOjEsIml2IjoiZU1zK2I4SktwRnFNNUg0ZHp2TzdiQT09IiwiY2lwaGVyVGV4dCI6Im1meWRDZ0dHTmhQelVPOG85blZrNStHSmwrOGtvODExZW9jWnY2cGVjWVNiWDc2WHJOMGR2VlNqODl2WXJLZVoyelIxV3BOazk3QjE4NU11clRZME9ORWtuSkY5T2E2SHhvdTFUWGpMUG0vQ1NxUmFqT1IrSGM3enUydz0iLCJhdXRoVGFnIjoiclRZME9ORWtuSkY5T2E2SHhvdTFUUT09In0%3D 
+키즈
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjQ0ODc2ZDhjLWYwMTMtNDA1Mi1hYzJjLTc4MzI1ZGY0YTFmMyIsImRla1ZlcnNpb24iOjEsIml2IjoiVFpISEtMK0V3NGpwT0Q1c3l2VThMUT09IiwiY2lwaGVyVGV4dCI6InhNTTlZcFE0U0pvMDNmZVFoUWVTYTRlK1kwai9SQWFSQjZTV2FKQmtjNDBXeFgzbVAvRUN3d2dlcG1KQlNpUTJoU3FPbHlMTmszWkZNUFZwc0Q5dCtseXZaVXdqT2xzWmVZbC9HVTJSeHlpL2hNT0k2VGcrYk1yMVBDMD0iLCJhdXRoVGFnIjoic0Q5dCtseXZaVXdqT2xzWmVZbC9HUT09In0%3D 
+지비츠&trade; 참
+
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImJlOGRjN2MxLTZhNTYtNGI0ZC1hYWNkLTQ5NWVlN2IyZWQ0ZSIsImRla1ZlcnNpb24iOjEsIml2IjoiOVhpeTVvQ0h4REFjOExNNmU1SGFOdz09IiwiY2lwaGVyVGV4dCI6IlVLNWNpZUxMTUJDUjBQSDlVNlBCL3BSSXJaVGxVVVBsT3JiWTBpM3pyaVh2RTdOS2szSEVOZlpZMEhNd3JZYjZuMmRsZ0dsUGJqMGNucjBXdFduRXVONmhnYXVLVDFOaUg3SktOUFY0c3VhQWg4UXdIUEN6T251UjJqYz0iLCJhdXRoVGFnIjoidFduRXVONmhnYXVLVDFOaUg3SktOQT09In0%3D 
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjE5ODEzMmQyLTgzNjktNGI2Yi05ZTIwLWYwYzMxMzZlZTAxMCIsImRla1ZlcnNpb24iOjEsIml2IjoiSDVmQ1BvclQwTFZlZ29MMTg0cU5vUT09IiwiY2lwaGVyVGV4dCI6Ilg1MTc0RS9TeGRTeHd0QmNYKytzQ2thMUtpWXhrd0dsbnlsSzVvdjc0M05xQlpPeGlwaEprc0tEa3pLUkthcE8wNTBtYy8vNGYvN1Y4RnRxY1BWbXhxLzh0OGFVcFRMamhFYU9EUitYd2o2SzA5QzFYb0tDOWZPS2phRT0iLCJhdXRoVGFnIjoiY1BWbXhxLzh0OGFVcFRMamhFYU9EUT09In0%3D 
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjA3MzI3N2Y2LTI2YzAtNGZkZC1iZWNlLTM1OTkzODgyYzJhMyIsImRla1ZlcnNpb24iOjEsIml2IjoiMm14TllVMExqeWRRaFlaNmRSWnlpQT09IiwiY2lwaGVyVGV4dCI6InYySnRIMzFiUUNlQmMzL2M5TFpIK1piU2wrMi9oYzV1L0ppY1RjTkM2eEgvL3NDZTFTc0RFQU4xcTJ2bkp2NkppSFlwZlB6V2RGSnBMRzhndUJzREMyeXlObVg4akV5U3d4NEZ2dHBzVFdGTkM0OG5VSVdHZW5VV2NvZz0iLCJhdXRoVGFnIjoidUJzREMyeXlObVg4akV5U3d4NEZ2Zz09In0%3D 
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjY5MGJiNjUwLTA4NDgtNDNkYy04OWIzLTgxYjM1OWEwNGRmMCIsImRla1ZlcnNpb24iOjEsIml2IjoiTzcwdGJIenE2VUdCWDJwT2E5UmZUZz09IiwiY2lwaGVyVGV4dCI6Ikc0cnVJZkxkSVpiZXU4ZGFWSzlZdDdzMHNwdXNSNWlsY3JEcUkySk10S0JVRXpSaTBVWno2WGdKTjdxSExCM242ZVA0ZG9qb3A5cHpPMWQvWi9mM2ZUdURad09tV2dJTkZ6ZmxxenU5TFd4ODZ1bEJnVjlxVG12VVgwND0iLCJhdXRoVGFnIjoiWi9mM2ZUdURad09tV2dJTkZ6Zmxxdz09In0%3D 
+
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6Ijk2NTRhNDRiLTIwYWMtNGRmYy1hNjM2LWU5MWQzZjA0NmI4ZCIsImRla1ZlcnNpb24iOjEsIml2IjoiSGZhYVQvbGJheFNrTjVFbjMwc2psdz09IiwiY2lwaGVyVGV4dCI6IlZyVGgrTVFaUTdxTzVFRVE1YzhjZW50UCtBeUFYdzFiQm5SYVp6QlpJLzdzU3pFVURQbXRuNzNkVksweHNvWlRBS0lLK0dkWkRhR3VLdGxrWGE2cHZjRnUvenU4SFdBVkp4Vlk3eDMybWsvNVcyc1VwRGVSSjk5TEk1Yz0iLCJhdXRoVGFnIjoiWGE2cHZjRnUvenU4SFdBVkp4Vlk3dz09In0%3D 
+ 고객 서비스 센터  
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImRhN2MzZTI3LWI0OGUtNGE3YS1hMzY5LWE0MDUyZTMzZjc2ZiIsImRla1ZlcnNpb24iOjEsIml2IjoiRXBCWk8xZFBJV0dwbDNsL3FpUnd6Zz09IiwiY2lwaGVyVGV4dCI6Ikx0SG8rZ0ltaUtkQ2Uyb2wwY29UY3NsUWlVVUl5akZQVWtkQUlORzc4UGRMSWd2WGo3alNlMEhXRDExVC8zc1EwWG9EOFJsb29PcEtUSWlCZGczZGlXQlVCbGhoamxuRTBReXpFeEtRV1R0WFR5RmhxWmQ1ZjZva2NNND0iLCJhdXRoVGFnIjoiZGczZGlXQlVCbGhoamxuRTBReXpFdz09In0%3D 
+ 웹 사이트 방문  
+https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjFjMGU1YzMxLTg1ODEtNGFjZS1hNzAwLWI5OTM2Njk4ZTBiOCIsImRla1ZlcnNpb24iOjEsIml2IjoiKzBlWGVHOXZDYXlJazI4WFlHKzFHUT09IiwiY2lwaGVyVGV4dCI6IldlVERXRGNKRy9BeER6RTRpOVkzSGdRN2NmSWFUTGtQaTNFQ2R0anNCeVd2akhTTFE1YWRTNGZISm5selliSGNid3dYOUtJOUpxMzhyVnc0aVUwZ0FzbWVSZ2ppcGNUckJ3djgzL3RIbDNodmJ3bXNpSk52RjJCdnRSaz0iLCJhdXRoVGFnIjoiaVUwZ0FzbWVSZ2ppcGNUckJ3djgzdz09In0%3D 
+ 새 창에서 보기  
+https://click.crocs-email.com/unsub_center.aspx?qs=eyJkZWtJZCI6ImYxNDY0OWFmLWU5ZGYtNGFkMC1iNzQ5LWIxZGU3YThjMjg3MyIsImRla1ZlcnNpb24iOjEsIml2IjoiVGl1MHZyVURJdzAzUWlmVGN5QyttUT09IiwiY2lwaGVyVGV4dCI6IkhJQXFidW5iL1VwV1hWQ202UG4xQnNZY0JMZTEvVzg3T3BSVmcrajdUZ0t5R09NUHY4dTBHREIzdmZKTS9CT1l3OFlob2U5U2t1cjFYZEwyOWNMNjE3dmVpZERWcHV4NHNDVWN6ZnRwQkRGaTVuZG1rQXRTM2hRazhvc1hPRTRydEw2MUF5TU5OMEluMDNNZ3Zwaz0iLCJhdXRoVGFnIjoiQkRGaTVuZG1rQXRTM2hRazhvc1hPQT09In0%3D 
+ 구독 취소  
+
+크록스코리아(주) 서울시 강남구 테헤란로 410 금강타워 6층
+
+
+
+
+
+--iyBlaAPRsHY8=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<title>크록스코리아(주)</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--Help prevent blue links and autolinking-->
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<!--prevent Apple from reformatting and zooming messages.-->
+<meta name="x-apple-disable-message-reformatting">
+<!-- Allow for better image rendering on Windows hi-DPI displays. --> 
+<!--[if mso]> <noscript>     <xml>       <o:OfficeDocumentSettings>         <o:AllowPNG/>         <o:PixelsPerInch>96</o:PixelsPerInch>       </o:OfficeDocumentSettings>     </xml> </noscript> <![endif]--> 
+
+<!--webfont code goes here-->
+<style>
+@import url("https://use.typekit.net/vqb8ega.css");
+</style>
+<!--correct superscripts in Outlook--> 
+<!--[if (gte mso 9)|(IE)]>         <style>           sup{font-size:100% !important;}         </style>         <![endif]-->
+<style type="text/css">
+.email-body {
+    background-color: #ffffff;
+}
+.free-shipping-banner {
+    font-size: 18px !important;
+    line-height: 21px !important;
+}
+.link:hover {
+    text-decoration: underline !important;
+}
+body {
+    margin: 0 !important;
+    min-width: 100% !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+body, table, td, a {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+img {
+    border: 0;
+    height: auto;
+    line-height: 100%;
+}
+a[x-apple-data-detectors] {
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    text-decoration: none !important;
+}
+u + .email-body #new-gmail-hack {
+    display: block !important;
+}
+#MessageViewBody, #MessageWebViewDiv {
+    margin: 0 !important;
+    min-width: 100vw;
+    padding: 0 !important;
+    zoom: 1 !important;
+}
+#MessageViewBody #backgroundTable {
+    min-width: 100vw;
+}
+</style>
+<!--mobile responsive styles-->
+<style>
+@media only screen and (max-width: 639px) {
+.free-shipping-banner {
+    font-size: 12px !important;
+    line-height: 15px !important;
+}
+.columnContainer {
+    width: 100%!important;
+}
+.columnSingle {
+    display: block!important;
+    width: 100%!important;
+    text-align: center!important;
+}
+.columnSingleLeft {
+    display: block!important;
+    width: 100%!important;
+    text-align: left!important;
+}
+.mobileHide {
+    display: none!important;
+    width: 0!important;
+    height: 0!important;
+    overflow: hidden!important;
+}
+.mobileView {
+    display: block!important;
+    width: auto!important;
+    height: auto!important;
+    max-height: inherit!important;
+    max-width: inherit!important;
+    float: none!important;
+    overflow: visible!important;
+    visibility: visible!important;
+    mso-hide: none!important;
+    font-size: inherit!important;
+}
+}
+</style>
+
+
+</head>
+<body class="email-body"><style type="text/css">
+div.preheader 
+{ display: none !important; } 
+</style>
+<div class="preheader" style="font-size: 1px; display: none !important;">지금 공식몰에서 만나보세요.</div>
+<img style="visibility:hidden;display:none;" height="1" width="1" src="https://demandwarecrocs.demdex.net/event?d_dpid=196107&c_emailopened=Yes&d_dpuid=37015146b90b73201e26de760eeba5b79e1ca6d588fe5da54499987fe4a66f35&campaignID=email_exacttarget_kr_260401_bmkt_nctwish_launch&c_subscriberID=823680233">
+
+
+<table bgcolor="#ffffff" id="backgroundTable" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="main" align="center" style="width: 640px;"><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><div style="display: none; max-height: 0px; overflow: hidden;">
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+</div></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table class="oneColumn" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td class="" align="center" style="padding-bottom: 0px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="" align="center" style="padding: 10px 20px; background-color: #000000; font-family: Arial, Helvetica, sans-serif; font-weight: normal; line-height: 21px; font-size: 18px; color: #ffffff;">
+            <a class="" href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjNlM2IxOWEwLWExOGUtNDgxNi1hY2M4LWFlZGM2MDkxYjFiYSIsImRla1ZlcnNpb24iOjEsIml2IjoiY0FtTGZrZ1JwMGlPVm9zMGlHSi9mdz09IiwiY2lwaGVyVGV4dCI6Im5WYkplVlVBR2xSMFhqTm5oVUh4aGo4RkViaWJJUzF0V2JBU2Zodm54eW5QVXpyZHJJUmoxbkFHdlhxYXZIQWZzdmE1Q0M0VFZrRE1jUE4zUngrV2FOK0N6cFh5RVBFZUkvMVNEbkFKaTM1SUVhZElqbGFMTkloaWYzOD0iLCJhdXRoVGFnIjoiUngrV2FOK0N6cFh5RVBFZUkvMVNEZz09In0%3D" target="_blank" style="text-decoration: none; color: #ffffff;">
+              <strong class="headline">모든 신발 무료배송 </strong>&nbsp;| 무료반품 
+            </a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+ <tr>
+  <td align="center" bgcolor="#ffffff" style="padding: 25px 0px; background: linear-gradient(#ffffff, #ffffff); background-color: #ffffff;">
+   <a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjNhNTNjMmQ3LTRiMjUtNDc4OS05Y2I0LTkwMDAxY2MxNTY2ZiIsImRla1ZlcnNpb24iOjEsIml2IjoieEJ1KzlxRjRad0RaYjdKc05TN0lpZz09IiwiY2lwaGVyVGV4dCI6IkJxVTlGL0NsM2gzd1JWeVBiRCtuM0o4OUhCcDNhcnNhemVRUGRVbEdGRm1OalB1MU5mZHY5SEFOMnVnZHAzNlZoc2UvcDJvcTJZaTRzU2hBYnpmb2lyR0hiNU93MzdKS0tVVTI2OFFidnZhaGVHY0EyVyt5YkRVdXlJbz0iLCJhdXRoVGFnIjoiYnpmb2lyR0hiNU93MzdKS0tVVTI2dz09In0%3D" target="_blank">
+    <img src="https://image.crocs-email.com/lib/fe591570726001747c17/m/18/1ce014eb-4b05-4ddf-8f15-753a0e5347f1.png" alt="crocs™" style="width: 176px; height: auto; display: block; margin: 0 auto; border: 0;" width="176">
+   </a>
+  </td>
+ </tr>
+</table></td></tr></table>
+            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImFmNjZmOWI1LTcxNDQtNDU0Yi1hMGNmLWRkMmM1MTc4MzA5YiIsImRla1ZlcnNpb24iOjEsIml2IjoiRGtmQmE2Skg3bzdjdTRucHRmbitVQT09IiwiY2lwaGVyVGV4dCI6IkdjVW9EbFFaVnFGWHp3Y2lJanAxbTJBVWxpekRGQmVFM1I3OUZ1RDByYmNpRTVOMlRmRTJFRmU2ZkJoSkxaRnFuREVsdDY3aUs4SHU5bGxraDF6VFBYVmlabTFwY3ZwT1NlVEVSZzVId1d1aVIrNk8zTHVKNmJYNS9sQT0iLCJhdXRoVGFnIjoiaDF6VFBYVmlabTFwY3ZwT1NlVEVSZz09In0%3D" title=""   data-linkto="https://">
+<img data-assetid="112392" src="https://image.crocs-email.com/lib/fe5f15707262027f7112/m/1/454d8db0-1050-48d6-a32e-63909f2da545.jpg" alt="" width="640" style="display: block; padding: 0px; text-align: center; height: auto; width: 100%; border: 0px;"></a></td></tr></table></td></tr>
+</table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><p style="text-align: center;">
+</p><p style="text-align: center;">
+	<span style="font-size: 24px;"><b>NCT WISH x 크록스</b></span></p><p style="text-align: center; line-height: 100%;">
+	무대 안에서도, 무대 밖에서도 엔시티 위시만의 방식으로.<br>
+	크록스의 새로운 앰배서더, NCT WISH를 만나보세요.</p></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner">&nbsp;<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+ 
+  <tr>
+   <td align="center" style="padding: 00px 0px 0px;">
+    <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+     
+      <tr>
+       <td align="center" bgcolor="#ffffff" width="600">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+         
+          <tr>
+           <td align="center" width="560">
+            <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+             
+              <tr>
+               <td style=" padding: 0px 20px 30px;">
+                <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                 
+                  <tr>
+                   <td>
+                    <table align="center" bgcolor="#000000" border="0" cellpadding="0" cellspacing="0" style="border-radius: 5px;">
+                     
+                      <tr>
+                       <td style="padding: 15px 20px;">
+                        <table border="0" cellpadding="0" cellspacing="0">
+                         
+                          <tr>
+                           <td style="font-family: &quot;Arial Bold&quot;, Arial, sans-serif; font-weight: bold; font-size: 18px; line-height: 22px; text-transform: none; text-align: center;" valign="middle">
+                            <a   data-linkto="https://" href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImMzMzNjMDkxLThlMWMtNDdiNi1iZDhiLWEyMGM1MWU4N2Q2YiIsImRla1ZlcnNpb24iOjEsIml2IjoiRlNEeU13UnlZSW03d1ZHMDV5eFFXQT09IiwiY2lwaGVyVGV4dCI6IjVkZzN5U2g0aGIyUWR6SVRBbjA2aHJ5TDBHdWJ3OWt3SjFmcWx2Szh3cFBVa2ZOcTlxaTgrUThhVmI5TnRwOVAvMHpSaDJUV09UWkdtOEwwSFQzWHgyY3NSSzJWalVXeldXOWt4eFVnOGpNRWNtQ0p1OEZSdE9jc1VGZz0iLCJhdXRoVGFnIjoiSFQzWHgyY3NSSzJWalVXeldXOWt4dz09In0%3D" style="color:#ffffff;text-decoration:none;width: 100%; display: inline-block;" target="_blank" title="">컬렉션 보러가기</a></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table>
+            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImQ4Y2VlZWEwLWJiYjYtNDNjNC05MmI0LWRmNGQ2NTVlYjg3MSIsImRla1ZlcnNpb24iOjEsIml2IjoiaU4vUDVRSEt3OVhldWNxaUdwMGNTdz09IiwiY2lwaGVyVGV4dCI6InVSRnBxSjdIL0t2QlJESkFmQ1M5TjdTbFhxbU95dFp5Y1FHOUNyMTN4dkF4UlVXeVh3REtDNURleWU2QVVzTFIyTm1pSHpCR3VaUzJ4c1k1ejVQSkM2NU0rSGZMY1NSSEJKTkgrb2pmeitVQnlzUFYzcm5Lb2hxZEhFcz0iLCJhdXRoVGFnIjoiejVQSkM2NU0rSGZMY1NSSEJKTkgrZz09In0%3D" title=""   data-linkto="https://">
+<img data-assetid="112392" src="https://image.crocs-email.com/lib/fe5f15707262027f7112/m/1/36072ceb-6fe2-4f83-82c1-8c80b913eba1.jpg" alt="" width="640" style="display: block; padding: 0px; text-align: center; height: auto; width: 100%; border: 0px;"></a></td></tr></table></td></tr>
+</table>
+            
+            
+            
+            
+            
+            
+            
+            
+            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td style="padding: 25px 0;" align="center"><table role="presentation" style="margin: 0 auto;" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+          <td style="width: 600px; padding: 20px 0; border-top: 1px solid #aaaaaa; font-family: 'proxima-nova', sans-serif; line-height: 26px; font-size: 22px; text-transform: uppercase;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImY2ZjhjMmMwLWMxYjktNDE2NS1iY2YyLTI1YTgyNDY1MWUyYyIsImRla1ZlcnNpb24iOjEsIml2IjoiZG1VZ3FGeHlNOFlra0crRmI5c3pTQT09IiwiY2lwaGVyVGV4dCI6IlRLTW1yVEZzeFpQYmo5c2VTQ0xFcGl3akJvOUpkYk9MS0h4bGtBbEhOUi9zcEo3OVNkckZHNDd0Z3VOY3dQL1dVeTgvdWRWL2xJbUNCeDNMbGZOS2J5ZlJPQWZmWC9rUEcyK3prM1psSUtoY2NqUEdKSkJ2aFcvYk0wZz0iLCJhdXRoVGFnIjoibGZOS2J5ZlJPQWZmWC9rUEcyK3prdz09In0%3D" target="_blank" style="text-decoration: none; color: #000000;"> <strong>여성</strong> </a></td>
+        </tr>
+        <tr>
+          <td style="width: 600px; padding: 20px 0; border-top: 1px solid #aaaaaa; font-family: 'proxima-nova', sans-serif; line-height: 26px; font-size: 22px; text-transform: uppercase;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImFkZTNjODViLTYyN2EtNGNiZS04OGFkLWUwZTE3YzAwMzg0OSIsImRla1ZlcnNpb24iOjEsIml2Ijoidi9yTFkrTkcwSVdNS0hKY1RJbnBLZz09IiwiY2lwaGVyVGV4dCI6Ikx4TVpyRElKVE5QdGdKQko1bXpWTm55aFFYUEpubEJack1pY2l1d0NmMHJKaldRWmw0ZC9GUEJzQlNDanpYT0VIMXRCYUM4R2pHUDVKbk55TEJBOTRwbVBwT2pjZ0ltUFBkTTRLYi82eTJQalJ0Q0ZqQ2h5WEV5SjZTbz0iLCJhdXRoVGFnIjoiTEJBOTRwbVBwT2pjZ0ltUFBkTTRLUT09In0%3D" target="_blank" style="text-decoration: none; color: #000000;"> <strong>남성</strong> </a></td>
+        </tr>
+        <tr>
+          <td style="width: 600px; padding: 20px 0; border-top: 1px solid #aaaaaa; font-family: 'proxima-nova', sans-serif; line-height: 26px; font-size: 22px; text-transform: uppercase;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjJkNDkzNDY4LTNiODMtNGE1OC04Mjc4LTRkYmEyNmJkNTFmZiIsImRla1ZlcnNpb24iOjEsIml2IjoiS1NpQ0NyWEJrS2NEa29walNyYnZVdz09IiwiY2lwaGVyVGV4dCI6InZ6dE5LNWk4alBmZlJQVWVmVUhNcXJEY01JNi94eUlkSFpQd1VFMkxFbWEyQVdveGxqbTVpVEhpbFlpMFBmbWtEckpENTFTZ3hHS2t4ZnZ2VGo1dnB2MTRMcWFIbEdnSC9oZ0p3eWtvZ2dxMXdaQ25BNUtLWTBxMjcxTT0iLCJhdXRoVGFnIjoiVGo1dnB2MTRMcWFIbEdnSC9oZ0p3dz09In0%3D" target="_blank" style="text-decoration: none; color: #000000;"> <strong>키즈</strong> </a></td>
+        </tr>
+        
+        <tr>
+          <td style="width: 600px; padding: 20px 0; border-top: 1px solid #aaaaaa; border-bottom: 1px solid #aaaaaa; font-family: 'proxima-nova', sans-serif; line-height: 26px; font-size: 22px; text-transform: uppercase;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImEyNjgzYThjLWRlYzUtNDVlZS1hMzdiLWMzMTdlMTI5NzM1YyIsImRla1ZlcnNpb24iOjEsIml2IjoiSTd2U3Z3bWl2NGpiaGZJWmxyaWJ1Zz09IiwiY2lwaGVyVGV4dCI6Ii8wejFVTkZ6VGpwQmRwQmNSLzJldzhNRjIxbXVZU3poVmFtTzg0NjZRTkw1cDVDTno5Nll2a09QZ2JRQWZlczVkdlJMVjlETWdwaGVTL1dGVkQrY0M0czE4OC9XTXltNjQrRitGaU83MHI4Sm9yK0kyNFh5R1phNG03bz0iLCJhdXRoVGFnIjoiVkQrY0M0czE4OC9XTXltNjQrRitGZz09In0%3D" target="_blank" style="text-decoration: none; color: #000000;"> <strong>지비츠&trade; 참</strong> </a></td>
+        </tr>
+        <!---->
+      </table></td>
+  </tr>
+</table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td style="padding-bottom: 25px;" align="center"><table role="presentation" style="background-color: #000000;" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+          <td style="padding: 25px 0 16px;" align="center"><table role="presentation" style="margin: 0 auto;" cellspacing="0" cellpadding="0" border="0">
+              <tr>
+                <td style="width: 61px;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImUwMGQ3M2QwLTNmZWEtNDNhNS1iOWFhLWYyOTQxYWJkZmEwYiIsImRla1ZlcnNpb24iOjEsIml2IjoiVitjNjA5OU1yRFhDV1pTQ1NRVGErQT09IiwiY2lwaGVyVGV4dCI6ImNJZ0l5WUlJbDlJVWovbitEUU10ZmtKbVBlSHptUVJMS3RNeEpXQkVoM1lQdVFvNXNLVjNGZHJiWjZob2NkQkl5dnFhM2NCcWJZYlpwSElocTVYeEhMK25iT1VaUHNnVHBhSXcxRmZuT3RQZlRLdzF3bG1VZ2trRTJ2Zz0iLCJhdXRoVGFnIjoicTVYeEhMK25iT1VaUHNnVHBhSXcxQT09In0%3D" target="_blank"> <img src="http://image.crocs-email.com/lib/fe66157070650c797512/m/2/d1e14d69-1a4e-4dad-9df1-ca30eff5b9d0.png" alt="Facebook" style="width: 41px; height: auto; display: block; margin: 0 auto; border: 0; padding: 0 10px;" width="41"> </a></td>
+                <td style="width: 61px;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImRiZjZhNjU5LWFhZGUtNGI5Yy04ZmRiLTEwNGRmNzI3MjgxYSIsImRla1ZlcnNpb24iOjEsIml2IjoiVVh2bjhGcXhWUHBDQjRFUUZidFdoUT09IiwiY2lwaGVyVGV4dCI6IlpWQ0piY0JMYm9TdTVVMUV2ZEwxbXBrVDFSRDYwWldSQ2czSHZodzViaFpNRStXRWcwQ3FlZVY0azh4U0pGaW9SZld3YmdvTHZLUmtFZzNmMi9rN25iaUx6akh4RDE3ZnI0R01nMUY3NS9CYXNWVDZRZ2VCRUJXN1ZvVT0iLCJhdXRoVGFnIjoiMi9rN25iaUx6akh4RDE3ZnI0R01ndz09In0%3D" target="_blank"> <img src="http://image.crocs-email.com/lib/fe66157070650c797512/m/2/7a7499f4-92f5-4ecd-81a8-94217bb22f93.png" alt="Instagram" style="width: 41px; height: auto; display: block; margin: 0 auto; border: 0; padding: 0 10px;" width="41"> </a></td>
+                <td style="width: 61px;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjlmMGJhMzI0LTc3YTUtNDMwNi1hNzZkLTg0N2M0YWYzMDNlMCIsImRla1ZlcnNpb24iOjEsIml2IjoiY0lXSmg0M1RMNVNlelE2NlFacXZXdz09IiwiY2lwaGVyVGV4dCI6IjNVMGFIN2hIVjhWc2hJQ1c1VWdzVGR5S2tqdjB0NzVielVDems5VGpyTWRLQ0JwclNjc0ZZa284RDdPRzVjWDkyMnE1Q2l0U0NaTXhQU3FIV2ZJalR2UVFpeHkwUFJpOTFyZDYxWENGaVllTjB5K1VuczBPdWtHYXIxcz0iLCJhdXRoVGFnIjoiV2ZJalR2UVFpeHkwUFJpOTFyZDYxUT09In0%3D" target="_blank"> <img src="http://image.crocs-email.com/lib/fe66157070650c797512/m/1/9740a1b8-16ee-42f3-aab4-932a141efeeb.png" alt="Talk" style="width: 41px; height: auto; display: block; margin: 0 auto; border: 0; padding: 0 10px;" width="41"> </a></td>
+                <td style="width: 61px;" align="center"><a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjkzYTc4YzA4LTY2ZjctNDU0Mi1hYjBmLTBhOGM2YWM1YmVkNSIsImRla1ZlcnNpb24iOjEsIml2IjoiTmtwQ0hLN3p1bVhoZHY5dWdIWnhIZz09IiwiY2lwaGVyVGV4dCI6InBHTGxSMFJjNXFRcytFNC9yVGRsMDllckdvLzBqZ3crS2ZCaXdDN2UwY1pFSmZ5Qm1kK1pXcVVTQXcvSjZCcDdjajVvTk52Qk43L01QU0NyL0pLdk9TcE9nM3Y3VzlMUGY3Z21uelpLUWh5dTg3cGw0WGIvYm9CMmNSND0iLCJhdXRoVGFnIjoiL0pLdk9TcE9nM3Y3VzlMUGY3Z21udz09In0%3D" target="_blank"> <img src="http://image.crocs-email.com/lib/fe66157070650c797512/m/1/26170bba-a18b-4600-8cbe-053abebcd4f3.png" alt="YouTube" style="width: 41px; height: auto; display: block; margin: 0 auto; border: 0; padding: 0 10px;" width="41"> </a></td>
+              </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 16px;" align="center"><table role="presentation" cellspacing="0" cellpadding="0" border="0">
+              <tr>
+                <td style="width: 600px; font-family: 'proxima-nova', sans-serif; mso-line-height-rule: exactly; line-height: 32px; font-size: 15px; color: #ffffff;" align="center"><span style="display: inline-block; white-space: nowrap;"> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  <a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6IjA5ZDYzOTAxLWMwNDYtNDVmYS05ZTFmLTNkZWE2MDMwZGU5ZSIsImRla1ZlcnNpb24iOjEsIml2IjoiVE9mVTM4dlMwdldZZDJRd3liSlE3QT09IiwiY2lwaGVyVGV4dCI6IlpORk40NTV2clQvaHlCM1ZaS1NiZXBmSjNEZHVDVVZQRTd4RkZDNkxJclRyck50cE9wM2NlYkY3cS9KV2dvTm9KVzFocmNMcFNLdVdqeit4amUraUMraU5TdVR3YVNZMk1IL2t6MHpuMU4vTDB0TDFtSGRrTU1teVVPdz0iLCJhdXRoVGFnIjoiamUraUMraU5TdVR3YVNZMk1IL2t6dz09In0%3D" target="_blank" style="margin: 0 20px; text-decoration: none; color: #ffffff;"> 고객 서비스 센터 </a> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  </span> <span style="display: inline-block; white-space: nowrap;"> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  <a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImEzNjEzMjY4LWQzNjktNGEzMi1hMTQ5LThkMzAzOTY5ZTJkMCIsImRla1ZlcnNpb24iOjEsIml2IjoiRXo1dit6Q2RFOEVhc3NuMzhmbDJ5dz09IiwiY2lwaGVyVGV4dCI6ImZMNlUyQmgwb3M3RWxZOVphWDN1UnliUmM5MVpQdWZ6dVhUTEJVSFRGN1N4ZFg1djhyOFVCWm5tUzc3T25oUjkzUnRMWktEM2xETitLZmV3MG5vZlh0cmdxZG1pTG90ZmNiQ1c5Uk0rYi9zd25SUEJHckxKOS9INWRzcz0iLCJhdXRoVGFnIjoiMG5vZlh0cmdxZG1pTG90ZmNiQ1c5UT09In0%3D" target="_blank" style="margin: 0 20px; text-decoration: none; color: #ffffff;"> 웹 사이트 방문 </a> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  </span> <span style="display: inline-block; white-space: nowrap;"> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  <a href="https://click.crocs-email.com/?qs=eyJkZWtJZCI6ImVjNTZiOWZmLTQ2MDEtNDM0NS1iZTE5LTdmNmM5NTgyNWQxNSIsImRla1ZlcnNpb24iOjEsIml2IjoiSlZDVVdpNUZkT3VFTnFsenJkbkxGdz09IiwiY2lwaGVyVGV4dCI6ImtoeS9LbDA0Um5veXhGRXliQjlLK1docit1WDNuMnorMTREU0xYbFVSTGtoUHBlMFVEY09XdUdWRlROUGV5WHJoeGlYM2Jqd0NWR21mcUFrenRDQUdYNER0RU90L3lVR1htSllBaVZRbEZvdVJYVHJoRGFwYzYzWnl4Yz0iLCJhdXRoVGFnIjoienRDQUdYNER0RU90L3lVR1htSllBZz09In0%3D" target="_blank" style="margin: 0 20px; text-decoration: none; color: #ffffff;"> 새 창에서 보기 </a> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  </span> 
+                  <!--[if (gte mso 9)|(IE)]><br><![endif]--> 
+                  <span style="display: inline-block; white-space: nowrap;"> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  <a href="https://click.crocs-email.com/unsub_center.aspx?qs=eyJkZWtJZCI6IjQ0NjkzNzBhLTc1ODMtNGFkZi1hZGU2LTZkNGY3Yjk4MzU1NyIsImRla1ZlcnNpb24iOjEsIml2IjoiZjR1d0Y0b0NDOWhpOG0yTkFGN0puQT09IiwiY2lwaGVyVGV4dCI6IklSWG9QY0kvUU5wQzZqSDc4T2Q3VDhKelRzcEQzd0pKZ2puU1ZJN3IwNk54TlFUYXI2b0MxWFlHd1pac3M4cVNzcFVhM3NKM2RPWTZ6K2h4Q0JJL1lVYk4zWm5TejAybURZeXl0U2NiQUIrci9NVkdZSWxkaUZwbndBdWhhSCtMc0JlS0FndllZdkp0alFCZXladz0iLCJhdXRoVGFnIjoiQUIrci9NVkdZSWxkaUZwbndBdWhhQT09In0%3D" target="_blank" style="margin: 0 20px; text-decoration: none; color: #ffffff;"> 구독 취소 </a> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  </span> <span style="display: inline-block; white-space: nowrap;"> 
+                  <!--[if (gte mso 9)|(IE)]>&nbsp;&nbsp;&nbsp;<![endif]--> 
+                  
+                  </span></td>
+              </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 25px; font-family: 'proxima-nova', sans-serif; line-height: 16px; font-size: 12px; color: #ffffff;" align="center">크록스코리아(주) 서울시 강남구 테헤란로 410 금강타워 6층</td>
+        </tr>
+      </table></td>
+  </tr>
+</table></td></tr></table></td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+
+<!-- Exact Target tracking code -->
+<div style="height: 1px; overflow: hidden;">
+  <img src="https://click.crocs-email.com/open.aspx?ERBNLT4CYU3EPNEYDT4457HWHQ.10191&d=10191&bmt=0" width="1" height="1" alt=""></custom>
+</div>
+</body>
+</html>
+
+--iyBlaAPRsHY8=_?:--
+

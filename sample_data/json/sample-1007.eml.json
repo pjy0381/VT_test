@@ -1,0 +1,345 @@
+{
+  "file": "sample-1007.eml",
+  "email_id": "sample-1007.eml",
+  "sent_date": "2023-07-30 23:57:35",
+  "subject": "[Binance] Withdraw Successful - 2023-07-30 51:51:51(UTC)",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "http://www.w3.org/1999/xhtml",
+      "normalized": "http://www.w3.org/1999/xhtml",
+      "scheme": "http",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.w3.org",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/ufo/20210831/1e00bd49-0695-4eaa-8ab0-6dd89a7087fb.png",
+      "normalized": "https://public.bnbstatic.com/image/ufo/20210831/1e00bd49-0695-4eaa-8ab0-6dd89a7087fb.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://shylshom.com/",
+      "normalized": "https://shylshom.com/",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "shylshom.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://twitter.com/binance",
+      "normalized": "https://twitter.com/binance",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "twitter.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/twitter-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/twitter-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://telegram.me/BinanceExchange",
+      "normalized": "https://telegram.me/BinanceExchange",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "telegram.me",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/telegram-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/telegram-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://www.facebook.com/binance",
+      "normalized": "https://www.facebook.com/binance",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.facebook.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/facebook-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/facebook-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://www.linkedin.com/company/binance",
+      "normalized": "https://www.linkedin.com/company/binance",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.linkedin.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/linkedin-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/linkedin-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://www.youtube.com/c/BinanceYoutube/featured",
+      "normalized": "https://www.youtube.com/c/BinanceYoutube/featured",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.youtube.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/youtube-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/youtube-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://www.reddit.com/r/binance/",
+      "normalized": "https://www.reddit.com/r/binance/",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.reddit.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/reddit-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/reddit-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://instagram.com/binance",
+      "normalized": "https://instagram.com/binance",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "instagram.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://public.bnbstatic.com/image/social/instagram-dark.png",
+      "normalized": "https://public.bnbstatic.com/image/social/instagram-dark.png",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "public.bnbstatic.com",
+      "address": "",
+      "risk_notes": [
+        "low_risk_static_asset"
+      ]
+    },
+    {
+      "raw": "https://www.binance.com/en/my/security/anti-phishing-code",
+      "normalized": "https://www.binance.com/en/my/security/anti-phishing-code",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.binance.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "http://email.mgdirectmail.binance.com/o/eJxEzEsSwiAMANDTlF2ZfCAhCw4TpL-xaMd6_3HpBV6vgBlIw1JRDMQKUg57Xbl5UexMrXDTLsaFoKms7krewlGVUYXYMBKLqcU_IMmmBGO5b9-WWbukXFbVPO-vr43wqc_L4-2bX376lGAbfpzx8R6_AAAA__8p7CcC",
+      "normalized": "http://email.mgdirectmail.binance.com/o/eJxEzEsSwiAMANDTlF2ZfCAhCw4TpL-xaMd6_3HpBV6vgBlIw1JRDMQKUg57Xbl5UexMrXDTLsaFoKms7krewlGVUYXYMBKLqcU_IMmmBGO5b9-WWbukXFbVPO-vr43wqc_L4-2bX376lGAbfpzx8R6_AAAA__8p7CcC",
+      "scheme": "http",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "email.mgdirectmail.binance.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://www.google-analytics.com/collect",
+      "normalized": "https://www.google-analytics.com/collect",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "www.google-analytics.com",
+      "address": "",
+      "risk_notes": []
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "public.bnbstatic.com",
+    "binance.com",
+    "email.mgdirectmail.binance.com",
+    "facebook.com",
+    "google-analytics.com",
+    "instagram.com",
+    "linkedin.com",
+    "reddit.com",
+    "shylshom.com",
+    "telegram.me",
+    "twitter.com",
+    "w3.org",
+    "youtube.com"
+  ],
+  "domain_summary": [
+    {
+      "domain": "public.bnbstatic.com",
+      "url_count": 8,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "binance.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "email.mgdirectmail.binance.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "facebook.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "google-analytics.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "instagram.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "linkedin.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "reddit.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "shylshom.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "telegram.me",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "twitter.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "w3.org",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "youtube.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "http://email.mgdirectmail.binance.com/o/eJxEzEsSwiAMANDTlF2ZfCAhCw4TpL-xaMd6_3HpBV6vgBlIw1JRDMQKUg57Xbl5UexMrXDTLsaFoKms7krewlGVUYXYMBKLqcU_IMmmBGO5b9-WWbukXFbVPO-vr43wqc_L4-2bX376lGAbfpzx8R6_AAAA__8p7CcC",
+    "http://www.w3.org/1999/xhtml",
+    "https://instagram.com/binance",
+    "https://shylshom.com/",
+    "https://telegram.me/BinanceExchange",
+    "https://twitter.com/binance",
+    "https://www.binance.com/en/my/security/anti-phishing-code",
+    "https://www.facebook.com/binance",
+    "https://www.google-analytics.com/collect",
+    "https://www.linkedin.com/company/binance",
+    "https://www.reddit.com/r/binance/",
+    "https://www.youtube.com/c/BinanceYoutube/featured"
+  ],
+  "ip_links": []
+}

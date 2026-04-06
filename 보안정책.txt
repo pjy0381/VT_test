@@ -1,0 +1,296 @@
+========================================================
+  EML 악성메일 분석 시스템 - 보안 정책 명세
+  기준 일자: 2026-04-06
+========================================================
+
+
+────────────────────────────────────────
+1. 개인정보 최소수집 정책 (Privacy by Design)
+────────────────────────────────────────
+
+[정책 목적]
+  분석에 불필요한 개인식별정보를 수집·저장하지 않고
+  오직 위협 판단에 필요한 최소한의 데이터만 보관.
+
+[URL query/fragment 처리]
+  설정: PRIVACY_STRICT_URL_COLLECTION = True (기본값)
+
+  ◆ True 모드 (현재 적용)
+    - URL에서 query string 전체 제거
+    - fragment(#) 전체 제거
+    - 경로(path)까지만 저장
+    - 예) https://example.com/track?user=kim&token=abc123
+          → https://example.com/track
+
+  ◆ False 모드 (선택적)
+    - query string 유지하되 SENSITIVE_QUERY_KEYS에 해당하는 키 값만 [REDACTED]로 마스킹
+    - 예) ?user=kim&token=abc123 → ?user=[REDACTED]&token=[REDACTED]
+
+  SENSITIVE_QUERY_KEYS (민감 키 목록):
+    email, mail, name, phone, mobile,
+    userid, user_id, id,
+    token, auth, session,
+    password, passwd,
+    ssn, jumin, resident_id, rrn,
+    birth, birthday,
+    account, card
+
+[mailto 주소 마스킹]
+  수집은 하되 원문 이메일 주소 저장 금지.
+  - 형식: 첫 글자 1자 + *** + @ + 도메인
+  - 예) kimcheolsu@naver.com  → k***@naver.com
+  - 예) alice@company.org     → a***@company.org
+  - 예) @naver.com (local 없음) → ***@naver.com
+
+[수집 제외 항목]
+  - 메일 본문 원문: 저장하지 않음 (JSON에 body_text 필드는 파싱 중간에만 사용)
+  - URL raw 원문: raw 필드와 normalized 필드 모두 sanitize된 값으로 저장
+  - 수신자/발신자 이름: 저장하지 않음 (분석 불필요)
+  - 메시지 ID, Received 체인 등 헤더 다수: 저장하지 않음
+
+[저장하는 항목과 근거]
+  항목                  근거
+  ──────────────────    ──────────────────────────────────────
+  이메일ID (파일명)     파일 식별 목적
+  제목 (Subject)        피싱 판단 컨텍스트
+  URL (sanitize 후)     VT 조회 및 IOC 기록 목적
+  첨부 SHA-256 해시     VT 조회 목적 (파일 내용 미저장)
+  첨부 파일명, 확장자   확장자 위험도 판단 목적
+  링크 scheme/host      분류 및 위험도 판단 목적
+  링크 risk_notes       판정 근거 기록
+
+
+────────────────────────────────────────
+2. URL 위험도 분류 정책 (URL Risk Tiering)
+────────────────────────────────────────
+
+[위험 등급]
+  high   : VT 조회 대상 + 보고서에 위험 표시
+  medium : VT 조회 대상 (기본)
+  low    : VT 조회 제외 (정적 리소스로 판단)
+
+[low 판정 조건 - VT 조회 제외]
+  URL 경로의 파일 확장자가 아래 목록에 해당하고
+  CRITICAL_URL_KEYWORDS에 해당하지 않으면 조회 제외.
+
+  LOW_RISK_URL_EXTENSIONS:
+    pdf, png, jpg, jpeg, gif, webp, svg, ico,
+    css, woff, woff2, ttf, eot, txt
+
+  이유: 정적 이미지·폰트·스타일시트는 악성코드 전달 경로로 사용되지 않으며
+        VT 조회 횟수 절감 (무료 API 한도 보호) 목적도 있음.
+
+[high 판정 조건 - VT 강제 조회]
+  아래 중 하나라도 해당하면 low 확장자여도 강제 조회.
+
+  ① URL 경로에 CRITICAL_URL_KEYWORDS 포함:
+     login, signin, sign-in, auth, verify,
+     payment, pay, billing, invoice, checkout,
+     download, update, secure, account, password
+
+  ② URL 경로 확장자가 HIGH_RISK_URL_EXTENSIONS에 해당:
+     js, jse, exe, dll, scr, bat, cmd, ps1, vbs, jar, msi
+
+  risk_notes 필드에 사유 기록:
+    critical_path_keyword    → 키워드 경로 감지
+    high_risk_path_extension → 고위험 확장자 감지
+    low_risk_static_asset    → 저위험 자산으로 제외
+
+[도메인 화이트리스트]
+  URL_WHITELIST_DOMAINS  = set()   ← 비활성화 (빈 셋)
+  URL_WHITELIST_SUFFIXES = set()   ← 비활성화 (빈 셋)
+
+  이력: 도입 후 오탐/미탐 반복으로 전면 비활성화.
+        필요 시 config.py에서 추가 가능.
+
+[URL 정규화]
+  - hxxp → http (위협 인텔리전스 공유 포맷 역변환)
+  - [.] → . (도메인 난독화 역변환)
+  - www. 로 시작하면 http:// 자동 보완
+  - @가 포함된 netloc에서 실제 호스트만 추출 (자격증명 스트리핑)
+
+
+────────────────────────────────────────
+3. URL 스킴(Scheme) 분류 정책
+────────────────────────────────────────
+
+  스킴                   분류          VT 조회   위험도
+  ─────────────────────  ────────────  ────────  ──────
+  http, https            web_url       대상       별도 판단
+  mailto, tel, sms       contact_uri   제외       low
+  javascript, data, file active_uri    제외       high (active_scheme 노트)
+  cid                    internal_uri  제외       -
+  ftp                    transfer_uri  제외       -
+
+  active_uri 감지 시 risk_notes에 "active_scheme" 기록.
+  javascript:, data: URL은 XSS 및 드라이브-바이 다운로드 경로로 악용 가능.
+
+[mailto 추가 검사]
+  - @가 없는 잘못된 mailto → risk_notes에 "malformed_mailto"
+  - ?body= 또는 ?subject= 파라미터 존재 → risk_notes에 "prefilled_mailto_content"
+    (사회공학적 공격에서 본문·제목 사전 작성 기법)
+
+
+────────────────────────────────────────
+4. 첨부파일 위험도 정책 (Attachment Policy)
+────────────────────────────────────────
+
+[확장자 위험도 분류]
+  등급    확장자 목록
+  ──────  ──────────────────────────────────────────────
+  high    exe, dll, js, jse, vbs, vbe, ps1, psm1, scr,
+          bat, cmd, jar, hta, msi, docm, xlsm
+  medium  zip, rar, 7z, iso, img, lnk, unknown
+  low     pdf, doc, docx, xls, xlsx, ppt, pptx,
+          txt, csv, png, jpg, jpeg, gif
+
+  ※ 확장자가 없거나 인식 불가 시 "unknown" → medium 처리
+
+[이중 확장자(Double Extension) 탐지]
+  탐지 조건: 파일명 분리 시 끝에서 두 번째 확장자가 문서형이고
+             마지막 확장자가 실행형인 경우
+
+  문서형 기준: pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv
+  실행형 기준: ATTACHMENT_EXTENSION_POLICY["high"] 전체
+
+  탐지 예시:
+    report.pdf.exe     → 탐지 (pdf + exe)
+    invoice.docx.js    → 탐지 (docx + js)
+    image.jpg          → 미탐지 (확장자 1개)
+    file.backup.zip    → 미탐지 (backup이 문서형 아님)
+
+  탐지 시: double_extension_pattern = True, 판정에 phishing_suspected 반영
+
+[첨부 VT 조회]
+  - SHA-256 해시로 VT 파일 데이터베이스 조회
+  - 파일 내용 자체는 VT에 업로드하지 않음 (기존 DB 조회만)
+  - 동일 해시 중복 첨부는 1건으로 처리 (중복 제거 후 저장)
+
+[VT not_found 처리]
+  - VT에 등록되지 않은 해시(신규 파일 등) → status: not_found
+  - 판정 반영: not_found 단독은 판정에 영향 없음 (safe 유지)
+  - 단, 확장자 위험도 high이면 phishing_suspected 반영됨
+
+
+────────────────────────────────────────
+5. 판정 보안 정책 (Verdict Policy)
+────────────────────────────────────────
+
+[malicious 판정 기준]
+  VT 여러 엔진의 탐지 건수 합계(URL + IP URL + 첨부)를 기준으로 신뢰도 분리.
+
+  total_malicious >= 5  → malicious, 신뢰도 높음
+  total_malicious 1~4   → malicious, 신뢰도 낮음
+    이유: 단일 엔진 오탐(false positive) 가능성이 있어
+          1~4건은 악성으로 분류하되 신뢰도 "낮음"으로 구분
+
+[suspicious 단독 처리]
+  VT suspicious 탐지만 있고 malicious = 0인 경우 → 판정 영향 없음
+  이유: VT suspicious은 오탐율이 높고 기준이 엔진마다 다름.
+        보고서 IOC 시트에 수치로는 표시되어 분석가가 직접 검토 가능.
+
+[phishing_suspected 판정 기준]
+  - 첨부파일 확장자 위험도가 high인 경우
+  - 이중 확장자 패턴 감지
+  ※ malicious 탐지가 없어도 첨부 자체의 위험 특성으로 판정
+
+[inconclusive (판정 보류) 기준]
+  - VT 조회 오류 또는 분석 미완료(pending) 건수가 1개 이상
+  - 텍스트 전용 메일(text_only)은 제외
+  이유: VT 결과 불완전 시 확정 판정 보류하여 분석가 재검토 유도
+
+[not_found 정책]
+  - safe 판정 유지 (영향 없음)
+  - 이유: 새로 만든 악성코드 = VT 미등록 가능
+          그러나 not_found 단독으로 악성 판정 시 오탐 폭증 우려
+  - 대응: 보고서의 "미등록개수" 컬럼으로 분석가가 직접 확인
+
+[판정 우선순위 (높음 → 낮음)]
+  1. malicious       (VT malicious >= 1)
+  2. phishing_suspected (고위험 첨부 또는 이중 확장자)
+  3. inconclusive    (오류/대기 > 0, text_only 아님)
+  4. safe            (위 조건 미해당)
+
+[신뢰도(confidence) 기준]
+  high  : malicious >= 5 이상, 또는 text_only safe
+  medium: 기타 safe (URL/첨부 있으나 위협 없음)
+  low   : malicious 1~4건, phishing_suspected, inconclusive
+
+
+────────────────────────────────────────
+6. API 보안 정책 (VirusTotal API)
+────────────────────────────────────────
+
+[API 키 관리]
+  - config.py에 평문 저장 (현재 구조)
+  - 주의: 코드를 git 등 외부에 공유 시 API 키 노출 위험
+  - 권장: 환경변수 또는 별도 secrets 파일로 분리
+
+[요청 제한 대응]
+  VT_ANALYSIS_WAIT_SECONDS = 15
+    - URL 제출 후 분석 완료 대기 시간
+    - 너무 짧으면 status=pending으로 inconclusive 발생
+
+  VT_RATE_LIMIT_DELAY_SECONDS = 1
+    - 각 VT 요청 사이 최소 대기 시간
+    - 무료 플랜: 4건/분 제한 → 초당 1건으로 과도한 요청 방지
+
+[중복 조회 방지 (런타임 캐시)]
+  URL_ANALYSIS_CACHE = {} (url_analysis.py 전역 변수)
+  - 실행 중 동일 URL을 여러 메일에서 참조해도 VT 1회만 조회
+  - 캐시는 프로세스 종료 시 소멸 (영구 저장 없음)
+  - IP URL, 첨부파일은 별도 캐시 없음 (추후 추가 가능)
+
+[오류 처리]
+  - API 오류 발생 시 status=error로 저장 후 계속 진행
+  - 단일 IOC 오류가 전체 분석 중단으로 이어지지 않음
+  - 오류 건수는 판정에 inconclusive로 반영
+
+
+────────────────────────────────────────
+7. 데이터 보관 정책
+────────────────────────────────────────
+
+[파일 생성 및 보관]
+  파일                   위치                       내용
+  ─────────────────────  ─────────────────────────  ──────────────────────
+  *.eml.json             sample_data/json/          EML 파싱 결과 (중간 데이터)
+  이메일_분석_보고서_*.xlsx  sample_data/result/     최종 판정 엑셀 보고서
+
+[JSON 중간 파일 포함 정보]
+  - 제목, URL(sanitize 후), 링크 메타데이터
+  - 첨부파일 해시/이름/확장자
+  - VT 분석 결과 (수치만)
+  - 포함하지 않음: 본문 원문, 발신자 실명, 원본 query string
+
+[엑셀 보고서 민감도]
+  - VT 결과 수치(악성/의심 탐지 수) 포함
+  - IOC 목록(URL, IP, 해시) 포함 → 외부 공유 시 주의 필요
+  - 이메일ID = 파일명 기준으로 별도 식별 불가
+  - 본문/주소록 등 원문 개인정보 미포함
+
+[정책 요약]
+  ✓ 본문 원문 미저장
+  ✓ URL query/fragment 제거 (strict 모드)
+  ✓ 이메일 주소 마스킹
+  ✓ 파일 내용 미전송 (해시만 조회)
+  ✓ VT 중복 조회 방지 캐시
+  ✗ API 키 평문 저장 (개선 권고)
+  ✗ IP/첨부 런타임 캐시 미구현 (추가 가능)
+  ✗ JSON 중간 파일 자동 삭제 미구현
+
+
+────────────────────────────────────────
+8. 설정 빠른 참조 (config.py)
+────────────────────────────────────────
+
+  설정 키                         현재값     변경 시 영향
+  ──────────────────────────────  ─────────  ──────────────────────────
+  PRIVACY_STRICT_URL_COLLECTION   True       False로 변경 시 query 일부 저장
+  NORMALIZE_WWW_DOMAIN            True       False 시 www.와 루트 도메인 별도 관리
+  VT_ANALYSIS_WAIT_SECONDS        15         줄이면 pending 증가, inconclusive 증가
+  VT_RATE_LIMIT_DELAY_SECONDS     1          줄이면 429 에러 위험
+  URL_WHITELIST_DOMAINS           빈 셋      도메인 추가 시 해당 도메인 VT 조회 제외
+  URL_WHITELIST_SUFFIXES          빈 셋      서브도메인 포함 제외 규칙
+
+========================================================

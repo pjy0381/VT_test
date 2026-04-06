@@ -1,0 +1,73 @@
+{
+  "file": "sample-1.eml",
+  "email_id": "sample-1.eml",
+  "sent_date": "2023-09-19 18:35:49",
+  "subject": "CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92.990 pontos LIVELO expirando hoje!",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "https://blog1seguimentmydomaine2bra.me/",
+      "normalized": "https://blog1seguimentmydomaine2bra.me/",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "blog1seguimentmydomaine2bra.me",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://fonts.gstatic.com",
+      "normalized": "https://fonts.gstatic.com",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "fonts.gstatic.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://fonts.googleapis.com/css2",
+      "normalized": "https://fonts.googleapis.com/css2",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "fonts.googleapis.com",
+      "address": "",
+      "risk_notes": []
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "blog1seguimentmydomaine2bra.me",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+  ],
+  "domain_summary": [
+    {
+      "domain": "blog1seguimentmydomaine2bra.me",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "https://blog1seguimentmydomaine2bra.me/",
+    "https://fonts.googleapis.com/css2",
+    "https://fonts.gstatic.com"
+  ],
+  "ip_links": []
+}

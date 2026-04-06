@@ -1,0 +1,23 @@
+{
+  "file": "sample-1075.eml",
+  "email_id": "sample-1075.eml",
+  "sent_date": "2023-08-09 17:15:04",
+  "subject": "Ourocard - Ref. Fatura - G3ejrKKzNc30o7qJhZ",
+  "body_text": "____________________________\r\nOUROCARD - Voce tem pontos acumulados.\r\nCodigo &ordm; 9248876554\r\n \r\nphishing@pot efetue o resgate imediato, troque por passagens aereas, hoteis e muito mais.\r\nPasso a passo no arquivo em anexo.\r\n________________________________________________",
+  "links": [],
+  "attachments": [
+    {
+      "name": "FaZXWy1kPmdkSXFDJ.pdf",
+      "extension": "pdf",
+      "sha256": "1da8d4f977fa8ba03813f57e6cbc0e951d11b312fa138284e14b2ea527aec5f8"
+    }
+  ],
+  "file_hashes": [
+    "1da8d4f977fa8ba03813f57e6cbc0e951d11b312fa138284e14b2ea527aec5f8"
+  ],
+  "domains": [],
+  "domain_summary": [],
+  "critical_urls": [],
+  "urls": [],
+  "ip_links": []
+}

@@ -1,0 +1,75 @@
+{
+  "file": "sample-1044.eml",
+  "email_id": "sample-1044.eml",
+  "sent_date": "2023-08-01 05:16:46",
+  "subject": "Rodrigo temos uma proposta exclusiva esperando você",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "https://go.compareplanossaude.com/zd-d/lnk.php",
+      "normalized": "https://go.compareplanossaude.com/zd-d/lnk.php",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "go.compareplanossaude.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "https://go.compareplanossaude.com/zd-d/oimg.php",
+      "normalized": "https://go.compareplanossaude.com/zd-d/oimg.php",
+      "scheme": "https",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "go.compareplanossaude.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:sair@cp.e-compareplanossaude.com?subject=tirar%20email&amp;body=excluir",
+      "normalized": "mailto:sair@cp.e-compareplanossaude.com?subject=tirar%20email&amp;body=excluir",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@cp.e-compareplanossaude.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    },
+    {
+      "raw": "mailto:sair@cp.e-compareplanossaude.com?subject=tirar%20email&body=excluir",
+      "normalized": "mailto:sair@cp.e-compareplanossaude.com?subject=tirar%20email&body=excluir",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@cp.e-compareplanossaude.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "go.compareplanossaude.com"
+  ],
+  "domain_summary": [
+    {
+      "domain": "go.compareplanossaude.com",
+      "url_count": 2,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "https://go.compareplanossaude.com/zd-d/lnk.php",
+    "https://go.compareplanossaude.com/zd-d/oimg.php"
+  ],
+  "ip_links": []
+}

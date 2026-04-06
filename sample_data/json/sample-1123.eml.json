@@ -1,0 +1,109 @@
+{
+  "file": "sample-1123.eml",
+  "email_id": "sample-1123.eml",
+  "sent_date": "2023-08-17 07:24:31",
+  "subject": "Microsoft account unusual signin activity",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "http://thebandalisty.com/track/o41961LdlOP22448528tYEX49413WOP33636qZsx176",
+      "normalized": "http://thebandalisty.com/track/o41961LdlOP22448528tYEX49413WOP33636qZsx176",
+      "scheme": "http",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "thebandalisty.com",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;Subject=Report+The+User",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;Subject=Report+The+User",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;subject=unusual",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;subject=unusual",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;Subject=Unsubscribe+me",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&amp;cc=solutionteamrecognizd03@gmail.com&amp;Subject=Unsubscribe+me",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&Subject=Report+The+User",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&Subject=Report+The+User",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&subject=unusual signin activity&body=Report The User",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&subject=unusual signin activity&body=Report The User",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    },
+    {
+      "raw": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&Subject=Unsubscribe+me",
+      "normalized": "mailto:solutionteamrecognizd03@gmail.com?&cc=solutionteamrecognizd03@gmail.com&Subject=Unsubscribe+me",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "s***@gmail.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "thebandalisty.com"
+  ],
+  "domain_summary": [
+    {
+      "domain": "thebandalisty.com",
+      "url_count": 1,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "http://thebandalisty.com/track/o41961LdlOP22448528tYEX49413WOP33636qZsx176"
+  ],
+  "ip_links": []
+}

@@ -1,0 +1,109 @@
+{
+  "file": "sample-101.eml",
+  "email_id": "sample-101.eml",
+  "sent_date": "2022-11-03 02:44:27",
+  "subject": "Microsoft account unusual sign-in activity",
+  "body_text": "",
+  "links": [
+    {
+      "raw": "http://sefnet.net/track/o7436EVFfO5968877utQY8065QJB8855GHAz1",
+      "normalized": "http://sefnet.net/track/o7436EVFfO5968877utQY8065QJB8855GHAz1",
+      "scheme": "http",
+      "category": "web_url",
+      "vt_eligible": true,
+      "url_risk_tier": "medium",
+      "host": "sefnet.net",
+      "address": "",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com?&amp;cc=media-protection@usual-assist.com",
+      "normalized": "mailto:media-protection@usual-assist.com?&amp;cc=media-protection@usual-assist.com",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com?&amp;cc=media-protection@usual-assist.com&amp;subject=unusual",
+      "normalized": "mailto:media-protection@usual-assist.com?&amp;cc=media-protection@usual-assist.com&amp;subject=unusual",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com",
+      "normalized": "mailto:media-protection@usual-assist.com",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com",
+      "risk_notes": []
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com?&cc=media-protection@usual-assist.com\n&Subject=Report+The+User",
+      "normalized": "mailto:media-protection@usual-assist.com?&cc=media-protection@usual-assist.com\n&Subject=Report+The+User",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com?&cc=media-protection@usual-assist.com&subject=unusual sign-in activity&body=Report The User",
+      "normalized": "mailto:media-protection@usual-assist.com?&cc=media-protection@usual-assist.com&subject=unusual sign-in activity&body=Report The User",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    },
+    {
+      "raw": "mailto:media-protection@usual-assist.com\n?&cc=media-protection@usual-assist.com\n&Subject=Unsubscribe+me",
+      "normalized": "mailto:media-protection@usual-assist.com\n?&cc=media-protection@usual-assist.com\n&Subject=Unsubscribe+me",
+      "scheme": "mailto",
+      "category": "contact_uri",
+      "vt_eligible": false,
+      "url_risk_tier": "low",
+      "host": "",
+      "address": "m***@usual-assist.com\n",
+      "risk_notes": [
+        "prefilled_mailto_content"
+      ]
+    }
+  ],
+  "attachments": [],
+  "file_hashes": [],
+  "domains": [
+    "sefnet.net"
+  ],
+  "domain_summary": [
+    {
+      "domain": "sefnet.net",
+      "url_count": 1,
+      "critical_url_count": 0
+    }
+  ],
+  "critical_urls": [],
+  "urls": [
+    "http://sefnet.net/track/o7436EVFfO5968877utQY8065QJB8855GHAz1"
+  ],
+  "ip_links": []
+}
